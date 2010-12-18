@@ -4,7 +4,7 @@ h2. Emulator mount points
 
 The Android file system hierarchy does not follow the Linux file system hierarchy and partition layout strategy. A default android 2.2 image contains the following disk mounts
 
-{background:#ddd}. |_. Mount point |_. Description |_. RW |
+{background:#ddd}. |. Mount point |. Description |. RW |
 |"/" | the root file system. this partition is | Usually read only (you can use adb remount to make it read-write on the emulator)|
 |"/system"| is the System partition containing all the core system binaries| This one is also read-only|
 |"/data"| this partition contains installed packages | it usually writeable|
@@ -16,7 +16,7 @@ The Android file system hierarchy does not follow the Linux file system hierarch
 
 System processes
 
-{background:#ddd}. |_. Path |_. User |_. Comments |
+{background:#ddd}. |. Path |. User |. Comments |
 |/init                      | root      |    |
 |/system/bin/servicemanager | system	| does something with service registration and binder (broker)?[this is a guess] |
 |/system/bin/vold           | root      | Volume manager. listens to kernel netlink events and mounts media|
