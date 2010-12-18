@@ -17,13 +17,13 @@ The Android file system hierarchy does not follow the Linux file system hierarch
 System processes
 
 {background:#ddd}. |_. Path |_. User |_. Comments |
-|/init|	root	 |  |
-|/system/bin/servicemanager	|system	|does something with service registration and binder (broker)?[this is a guess] |
-|/system/bin/vold|	root|	Volume manager. listens to kernel netlink events and mounts media|
-|/system/bin/netd|	root|	Communication daemon|
-|/system/bin/rild|	radio	| |
-|zygote	|root	 |  |
-|/system/bin/mediaserver	| media	 |  |
-|/system/bin/keystore	| keystore	 |  | 
-|system_server|	system	 |   "binder naming service"| 
-|/system/bin/installd | root	 |  Native package management daemon| 
+|/init                      | root      |    |
+|/system/bin/servicemanager | system	| does something with service registration and binder (broker)?[this is a guess] |
+|/system/bin/vold           | root      | Volume manager. listens to kernel netlink events and mounts media|
+|/system/bin/netd           | root      | Communication daemon|
+|/system/bin/rild           | radio     | |
+|zygote	                    | root      | | 
+|/system/bin/mediaserver    | media     | | 
+|/system/bin/keystore       | keystore  | | 
+|system_server              | system    | "binder naming service"| 
+|/system/bin/installd       | root      | Native package management daemon| 
