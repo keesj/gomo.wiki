@@ -22,8 +22,8 @@ System processes
 |/system/bin/vold           | root      | Volume manager. listens to kernel netlink events and mounts media|
 |/system/bin/netd           | root      | Communication daemon|
 |/system/bin/rild           | radio     | |
-|zygote	                    | root      | | 
-|/system/bin/mediaserver    | media     | | 
-|/system/bin/keystore       | keystore  | | 
-|system_server              | system    | "binder naming service"| 
-|/system/bin/installd       | root      | Native package management daemon| 
+|zygote	                    | root      | |
+|/system/bin/mediaserver    | media     | |
+|/system/bin/keystore       | keystore  | |
+|system_server              | system    | "binder naming service"|
+|/system/bin/installd       | root      | Native package management daemon|
