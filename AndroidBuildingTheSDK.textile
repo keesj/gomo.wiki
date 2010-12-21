@@ -11,6 +11,10 @@ First ensure the following works.
 #
 source build/envsetup.sh
 lunch sdk-eng
+#
+# override build/core/version_defaults.mk 
+# so PLATFORM_VERSION is an official version.
+export PLATFORM_VERSION=9
 #============================================
 #PLATFORM_VERSION_CODENAME=REL
 #PLATFORM_VERSION=2.3.1
@@ -31,6 +35,16 @@ make sdk
 For building Android 2.2 Java 1.5 was required and checked. For 2.3 the check was removed(like already was in the master branch) and the system now build properly.
 
 
+Building the windows sdk can be done in at least two ways 
+1) under windows with cygwin see development/build/tools/make_windows_sdk.sh
+2) under linux using mingw32 and the Android build system
+
+```sh
+#
+# follow the same prodecure as above and after that run
+#
+make PRODUCT-sdk-win_sdk
+```
 
 ```sh
 android -v
@@ -43,3 +57,5 @@ Warning: Ignoring platform 'android-2.3.1': tools/aapt is missing.
 # so link the generic platform-tools to the 2.3.1 platform.
 android-sdk-linux_x86/platforms/android-2.3.1$ ln -s ../../platform-tools tools
 ```
+
+
