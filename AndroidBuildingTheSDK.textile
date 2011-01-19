@@ -1,4 +1,11 @@
-h1. (RE) Building the Android SDK.
+h1. Targets for the Android platform
+
+
+A download of the Android platform source code contains a build system that can delivery many artifacts. The following diagram
+shows an overview of some of these deliveries.
+[[images/sdk_ndk_sdk-addon_platform-x.png|frame|alt=Typical deliveries for the platform]]
+
+h1. Building the Android SDK.
 
 Running make sdk 'normally' should create a SDK that can be used under Linux. I don't know how to create a windows SDK. However
 to create an exact copy of the Android SDK you will need to tweak a few things.
