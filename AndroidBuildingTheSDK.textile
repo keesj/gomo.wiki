@@ -1,9 +1,30 @@
-h1. Targets for the Android platform
+h1. Android platform source deliveries
 
 
 A download of the Android platform source code contains a build system that can delivery many artifacts. The following diagram
 shows an overview of some of these deliveries.
 [[images/sdk_ndk_sdk-addon_platform-x.png|frame|alt=Typical deliveries for the platform]]
+
+
+h2. Android SDK
+
+The Android SDK contains the basic generic set of tools needed to do Android development. These include
+
+* tools/android. A binary that allows you to manage the android SDK environement
+** Create Android projects
+** Create Android virtual devices
+** Download android Platform-x components
+** Download android SDK-addons
+* tools/emulator. A quemu based ARM emulator used to emulate Android devices
+* tools/apkbuilder. The tool used to create Android application packages.
+
+h2. Platform-x
+
+An Android Platform consists of a set components that represent a certain Android version. The x is to be
+replaced with a version.
+* android.jar. A reference APIs that represents the exported APIs of a platform
+* images/system.img. A disk-image containing the Android main file system (rootfs), Java virtual machine init
+* tools/aapt a tool to Package the android resources into APK files
 
 h1. Building the Android SDK.
 
@@ -68,5 +89,4 @@ Warning: Ignoring platform 'android-2.3.1': tools/aapt is missing.
 # so link the generic platform-tools to the 2.3.1 platform.
 android-sdk-linux_x86/platforms/android-2.3.1$ ln -s ../../platform-tools tools
 ```
-
 
