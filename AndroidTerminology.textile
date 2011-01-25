@@ -1,0 +1,44 @@
+h1. Android SDK Terminology
+
+
+A download of the Android platform source code contains a build system that can delivery many artifacts. The following diagram
+shows an overview of some of these deliveries.
+[[images/sdk_ndk_sdk-addon_platform-x.png|frame|alt=Typical deliveries for the platform]]
+
+
+We need terms for these components
+
+h2. Android SDK
+
+The word "Android SDK" is poluted as this term has been used to various combinations of the terms defined belllow.
+"SDK" or Software Development Kit is the complete set of tools 
+
+h2. SDK Starter Package
+
+The Android SDK Starter Pacakge contains the basic generic set of tools needed to do Android development. These include:
+
+* tools/android. A binary that allows you to manage the android SDK environement
+** Create Android projects
+** Create Android virtual devices
+** Download android Platform-x components
+** Download android SDK-addons
+* tools/emulator. A quemu based ARM emulator used to emulate Android devices
+* tools/apkbuilder. The tool used to create Android application packages.
+
+h2. SDK Platform Android  
+
+A Android Platform consists of a set components that represent a certain Android version. The x is to be
+replaced with a version.
+* android.jar. A reference APIs that represents the exported APIs of a platform
+* images/system.img. A disk-image containing the Android main file system (rootfs), Java virtual machine init
+* tools/aapt a tool to Package the android resources into APK files
+
+h2.  SDK-addon
+
+A SDK-addon represents a way for a party to delivery additional APIs to a user.
+
+* vendor.jar (additional java API)
+* images/system.img. A disk-image containing the Android main file system (rootfs), Java virtual machine init and the additional APIs that are installed
+* Documentation
+* Meta information about the contained Platform-x
+* NO android.jar, No Platform-x documentation.
