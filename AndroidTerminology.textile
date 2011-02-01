@@ -25,13 +25,14 @@ The Android SDK Starter Pacakge contains the basic generic set of tools needed t
 * tools/emulator. A quemu based ARM emulator used to emulate Android devices
 * tools/apkbuilder. The tool used to create Android application packages.
 
-h2. SDK Platform Android  
+h2. Android Platform-SDK
 
-A Android Platform consists of a set components that represent a certain Android version. The x is to be
+An Android Platform-SDK consists of a set components that represent a certain Android version. 
 replaced with a version.
 * android.jar. A reference APIs that represents the exported APIs of a platform
 * images/system.img. A disk-image containing the Android main file system (rootfs), Java virtual machine init
 * tools/aapt a tool to Package the android resources into APK files
+* Documentation
 
 h2.  SDK-addon
 
@@ -40,5 +41,5 @@ A SDK-addon represents a way for a party to delivery additional APIs to a user.
 * vendor.jar (additional java API)
 * images/system.img. A disk-image containing the Android main file system (rootfs), Java virtual machine init and the additional APIs that are installed
 * Documentation
-* Meta information about the contained Platform-x
-* NO android.jar, No Platform-x documentation.
+* Meta information about the contained SDK Platform Android
+* NO android.jar, No SDK Platform Android documentation.
