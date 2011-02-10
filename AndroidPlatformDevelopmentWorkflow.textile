@@ -7,10 +7,9 @@ not all the code you will be modifying does not necessarily ends up in a APK pac
 The naive approach is to run a full make of the whole platform and either create a sdk you can use or a target image for the device you are using. The approach developers are using is to download a standard SDK stater package and configure the emulator using environment variable to use the assets created in the android "out" directory. After checking out the source you need to select the android target you are targeting an setup some path and variables
 
 1) Source build/envsetup.sh
-2) Select target (lung generic-eng)
-3) setup some path "setpaths"
-4) build using "make"
-5) start the emulator (emualtor)
+2) Select target (lunch generic-eng) this also defines ANDROID_PRODUCT_OUT
+3) build using "make"
+4) start the emulator (emualtor)
 
 Now to continue development
 6) modify source code

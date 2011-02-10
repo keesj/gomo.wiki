@@ -179,7 +179,7 @@ for javadoc</y:NodeLabel>
           <y:Geometry height="41.9375" width="164.099609375" x="806.3984375" y="-218.79791666666668"/>
           <y:Fill color="#008000" color2="#008000" transparent="false"/>
           <y:BorderStyle color="#00FF00" type="line" width="2.0"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="17.96875" modelName="internal" modelPosition="c" textColor="#FFFF00" visible="true" width="93.947265625" x="35.076171875" y="11.984375">TomTom SDK</y:NodeLabel>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="17.96875" modelName="internal" modelPosition="c" textColor="#FFFF00" visible="true" width="87.056640625" x="38.521484375" y="11.984375">Custom SDK</y:NodeLabel>
           <y:Shape type="roundrectangle"/>
           <y:DropShadow color="#000000" offsetX="2" offsetY="2"/>
         </y:ShapeNode>
