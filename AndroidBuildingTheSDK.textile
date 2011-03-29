@@ -12,9 +12,6 @@ First ensure the following works.
 source build/envsetup.sh
 lunch sdk-eng
 
-# If you want to also generate the javadoc use
-# lunch full-eng
-
 #
 # override build/core/version_defaults.mk 
 # so PLATFORM_VERSION is an official version.
