@@ -2,11 +2,13 @@ h1. Android user and groups
 
 The Android system does not have the conventional /etc/passwd storage for users and groups. 
 
-Just like conventional POSIX compliant system the libc provides and API to get user information. In Android the the libc implementation is bionic
-and call like getpwuid (to get user name information ) and getgrent to get groups information get their information from somewhere else.
+Just like conventional POSIX compliant system the libc provides and API to get user information. In Android the the
+libc implementation is bionic and calls like getpwuid (to get user name information ) and getgrent to get groups
+information get their information from somewhere else.
 
-As you can read in  bionic/libc/docs/OVERVIEW.TXT user and groups are hard coded. Next to the hard coded id's every application that gets installed will get it's own id starting from 10000. It recognizes "app_1234" as the synthetic name of the application that was installed with uid 10000 + 1234, which is 11234
-
+As you can read in  bionic/libc/docs/OVERVIEW.TXT user and groups are hard coded. Next to the hard coded id's every
+application that gets installed will get it's own id starting from 10000. It recognizes "app_1234" as the synthetic
+name of the application that was installed with uid 10000 + 1234, which is 11234
 
 system/core/include/private/android_filesystem_config.h
 ```
@@ -53,3 +55,22 @@ system/core/include/private/android_filesystem_config.h
 
 #define AID_APP          10000 /* first app user */
 ```
+
+h1. shared user id.
+
+Android allows different packages to be installed under the same user id. This is allowed if these packages declare
+the same shared user id in their manifest and the are signed using the same key.
+
+h1. Generate user ids
+
+The Android permissions do not stop at the process level. It is during package installation that the user id gets
+assigned.
+
+
+h1. Security
+
+Security is enforced in different ways. On the lowest level processes are started with different user ids and depending
+on the right they did get can be associated with one of the hard-coded groups.
+
+The second way security is enforced is at the IPC level. Android allows code to check if the remote end has certain
+permissions  see checkCallingOrSelfPermission() of the context class.

@@ -19,11 +19,11 @@
       <data key="d6">
         <y:ShapeNode>
           <y:Geometry height="41.9375" width="164.099609375" x="194.099609375" y="-164.84454365079364"/>
-          <y:Fill color="#008000" color2="#008000" transparent="false"/>
-          <y:BorderStyle color="#00FF00" type="line" width="2.0"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="17.96875" modelName="internal" modelPosition="c" textColor="#FFFF00" visible="true" width="83.01953125" x="40.5400390625" y="11.984375">feature.apk</y:NodeLabel>
+          <y:Fill color="#FFFF00" color2="#FFFF00" transparent="false"/>
+          <y:BorderStyle color="#000000" type="line" width="3.0"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="17.96875" modelName="internal" modelPosition="c" textColor="#000000" visible="true" width="83.01953125" x="40.5400390625" y="11.984375">feature.apk</y:NodeLabel>
           <y:Shape type="roundrectangle"/>
-          <y:DropShadow color="#000000" offsetX="2" offsetY="2"/>
+          <y:DropShadow color="#999999" offsetX="2" offsetY="2"/>
         </y:ShapeNode>
       </data>
     </node>
@@ -31,11 +31,11 @@
       <data key="d6">
         <y:ShapeNode>
           <y:Geometry height="41.9375" width="164.099609375" x="194.099609375" y="-92.90684523809524"/>
-          <y:Fill color="#008000" color2="#008000" transparent="false"/>
-          <y:BorderStyle color="#00FF00" type="line" width="2.0"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="17.96875" modelName="internal" modelPosition="c" textColor="#FFFF00" visible="true" width="76.48046875" x="43.8095703125" y="11.984375">feature.jar</y:NodeLabel>
+          <y:Fill color="#FFFF00" color2="#FFFF00" transparent="false"/>
+          <y:BorderStyle color="#000000" type="line" width="3.0"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="17.96875" modelName="internal" modelPosition="c" textColor="#000000" visible="true" width="76.48046875" x="43.8095703125" y="11.984375">feature.jar</y:NodeLabel>
           <y:Shape type="roundrectangle"/>
-          <y:DropShadow color="#000000" offsetX="2" offsetY="2"/>
+          <y:DropShadow color="#999999" offsetX="2" offsetY="2"/>
         </y:ShapeNode>
       </data>
     </node>
@@ -43,11 +43,11 @@
       <data key="d6">
         <y:ShapeNode>
           <y:Geometry height="41.9375" width="164.099609375" x="418.19921875" y="-272.75128968253966"/>
-          <y:Fill color="#008000" color2="#008000" transparent="false"/>
-          <y:BorderStyle color="#00FF00" type="line" width="2.0"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="17.96875" modelName="internal" modelPosition="c" textColor="#FFFF00" visible="true" width="154.099609375" x="5.0" y="11.984375">Generic system image</y:NodeLabel>
+          <y:Fill color="#FFFF00" color2="#FFFF00" transparent="false"/>
+          <y:BorderStyle color="#000000" type="line" width="3.0"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="17.96875" modelName="internal" modelPosition="c" textColor="#000000" visible="true" width="154.099609375" x="5.0" y="11.984375">Generic system image</y:NodeLabel>
           <y:Shape type="roundrectangle"/>
-          <y:DropShadow color="#000000" offsetX="2" offsetY="2"/>
+          <y:DropShadow color="#999999" offsetX="2" offsetY="2"/>
         </y:ShapeNode>
       </data>
     </node>
@@ -55,11 +55,11 @@
       <data key="d6">
         <y:ShapeNode>
           <y:Geometry height="41.9375" width="164.099609375" x="194.099609375" y="-308.71994047619046"/>
-          <y:Fill color="#008000" color2="#008000" transparent="false"/>
-          <y:BorderStyle color="#00FF00" type="line" width="2.0"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="17.96875" modelName="internal" modelPosition="c" textColor="#FFFF00" visible="true" width="38.5234375" x="62.7880859375" y="11.984375">APKs</y:NodeLabel>
+          <y:Fill color="#FFFF00" color2="#FFFF00" transparent="false"/>
+          <y:BorderStyle color="#000000" type="line" width="3.0"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="17.96875" modelName="internal" modelPosition="c" textColor="#000000" visible="true" width="38.5234375" x="62.7880859375" y="11.984375">APKs</y:NodeLabel>
           <y:Shape type="roundrectangle"/>
-          <y:DropShadow color="#000000" offsetX="2" offsetY="2"/>
+          <y:DropShadow color="#999999" offsetX="2" offsetY="2"/>
         </y:ShapeNode>
       </data>
     </node>
@@ -67,11 +67,11 @@
       <data key="d6">
         <y:ShapeNode>
           <y:Geometry height="41.9375" width="164.099609375" x="194.099609375" y="-236.78224206349208"/>
-          <y:Fill color="#008000" color2="#008000" transparent="false"/>
-          <y:BorderStyle color="#00FF00" type="line" width="2.0"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="17.96875" modelName="internal" modelPosition="c" textColor="#FFFF00" visible="true" width="80.083984375" x="42.0078125" y="11.984375">Framework</y:NodeLabel>
+          <y:Fill color="#FFFF00" color2="#FFFF00" transparent="false"/>
+          <y:BorderStyle color="#000000" type="line" width="3.0"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="17.96875" modelName="internal" modelPosition="c" textColor="#000000" visible="true" width="80.083984375" x="42.0078125" y="11.984375">Framework</y:NodeLabel>
           <y:Shape type="roundrectangle"/>
-          <y:DropShadow color="#000000" offsetX="2" offsetY="2"/>
+          <y:DropShadow color="#999999" offsetX="2" offsetY="2"/>
         </y:ShapeNode>
       </data>
     </node>
@@ -79,12 +79,12 @@
       <data key="d6">
         <y:ShapeNode>
           <y:Geometry height="41.9375" width="164.099609375" x="418.19921875" y="-56.93779761904762"/>
-          <y:Fill color="#008000" color2="#008000" transparent="false"/>
-          <y:BorderStyle color="#00FF00" type="line" width="2.0"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="31.9375" modelName="internal" modelPosition="c" textColor="#FFFF00" visible="true" width="118.8671875" x="22.6162109375" y="5.0">Feature Sources 
+          <y:Fill color="#FFFF00" color2="#FFFF00" transparent="false"/>
+          <y:BorderStyle color="#000000" type="line" width="3.0"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="31.9375" modelName="internal" modelPosition="c" textColor="#000000" visible="true" width="118.8671875" x="22.6162109375" y="5.0">Feature Sources 
 for javadoc</y:NodeLabel>
           <y:Shape type="roundrectangle"/>
-          <y:DropShadow color="#000000" offsetX="2" offsetY="2"/>
+          <y:DropShadow color="#999999" offsetX="2" offsetY="2"/>
         </y:ShapeNode>
       </data>
     </node>
@@ -92,12 +92,12 @@ for javadoc</y:NodeLabel>
       <data key="d6">
         <y:ShapeNode>
           <y:Geometry height="41.9375" width="164.099609375" x="418.19921875" y="-416.6266865079365"/>
-          <y:Fill color="#008000" color2="#008000" transparent="false"/>
-          <y:BorderStyle color="#00FF00" type="line" width="2.0"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="31.9375" modelName="internal" modelPosition="t" textColor="#FFFF00" visible="true" width="113.705078125" x="25.197265625" y="4.0">Android sources
+          <y:Fill color="#FFFF00" color2="#FFFF00" transparent="false"/>
+          <y:BorderStyle color="#000000" type="line" width="3.0"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="31.9375" modelName="internal" modelPosition="t" textColor="#000000" visible="true" width="113.705078125" x="25.197265625" y="4.0">Android sources
 for javadoc</y:NodeLabel>
           <y:Shape type="roundrectangle"/>
-          <y:DropShadow color="#000000" offsetX="2" offsetY="2"/>
+          <y:DropShadow color="#999999" offsetX="2" offsetY="2"/>
         </y:ShapeNode>
       </data>
     </node>
@@ -105,11 +105,11 @@ for javadoc</y:NodeLabel>
       <data key="d6">
         <y:ShapeNode>
           <y:Geometry height="41.9375" width="164.099609375" x="418.19921875" y="-164.84454365079364"/>
-          <y:Fill color="#008000" color2="#008000" transparent="false"/>
-          <y:BorderStyle color="#00FF00" type="line" width="2.0"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="17.96875" modelName="internal" modelPosition="c" textColor="#FFFF00" visible="true" width="93.677734375" x="35.2109375" y="11.984375">Addon-image</y:NodeLabel>
+          <y:Fill color="#FFFF00" color2="#FFFF00" transparent="false"/>
+          <y:BorderStyle color="#000000" type="line" width="3.0"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="17.96875" modelName="internal" modelPosition="c" textColor="#000000" visible="true" width="93.677734375" x="35.2109375" y="11.984375">Addon-image</y:NodeLabel>
           <y:Shape type="roundrectangle"/>
-          <y:DropShadow color="#000000" offsetX="2" offsetY="2"/>
+          <y:DropShadow color="#999999" offsetX="2" offsetY="2"/>
         </y:ShapeNode>
       </data>
     </node>
@@ -117,11 +117,11 @@ for javadoc</y:NodeLabel>
       <data key="d6">
         <y:ShapeNode>
           <y:Geometry height="41.9375" width="164.099609375" x="0.0" y="-92.90684523809524"/>
-          <y:Fill color="#008000" color2="#008000" transparent="false"/>
-          <y:BorderStyle color="#00FF00" type="line" width="2.0"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="17.96875" modelName="internal" modelPosition="c" textColor="#FFFF00" visible="true" width="113.189453125" x="25.455078125" y="11.984375">Feature sources</y:NodeLabel>
+          <y:Fill color="#FFFF00" color2="#FFFF00" transparent="false"/>
+          <y:BorderStyle color="#000000" type="line" width="3.0"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="17.96875" modelName="internal" modelPosition="c" textColor="#000000" visible="true" width="113.189453125" x="25.455078125" y="11.984375">Feature sources</y:NodeLabel>
           <y:Shape type="roundrectangle"/>
-          <y:DropShadow color="#000000" offsetX="2" offsetY="2"/>
+          <y:DropShadow color="#999999" offsetX="2" offsetY="2"/>
         </y:ShapeNode>
       </data>
     </node>
@@ -129,11 +129,11 @@ for javadoc</y:NodeLabel>
       <data key="d6">
         <y:ShapeNode>
           <y:Geometry height="41.9375" width="164.099609375" x="0.0" y="-326.70446428571427"/>
-          <y:Fill color="#008000" color2="#008000" transparent="false"/>
-          <y:BorderStyle color="#00FF00" type="line" width="2.0"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="17.96875" modelName="internal" modelPosition="c" textColor="#FFFF00" visible="true" width="113.705078125" x="25.197265625" y="11.984375">Android sources</y:NodeLabel>
+          <y:Fill color="#FFFF00" color2="#FFFF00" transparent="false"/>
+          <y:BorderStyle color="#000000" type="line" width="3.0"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="17.96875" modelName="internal" modelPosition="c" textColor="#000000" visible="true" width="113.705078125" x="25.197265625" y="11.984375">Android sources</y:NodeLabel>
           <y:Shape type="roundrectangle"/>
-          <y:DropShadow color="#000000" offsetX="2" offsetY="2"/>
+          <y:DropShadow color="#999999" offsetX="2" offsetY="2"/>
         </y:ShapeNode>
       </data>
     </node>
@@ -141,11 +141,11 @@ for javadoc</y:NodeLabel>
       <data key="d6">
         <y:ShapeNode>
           <y:Geometry height="41.9375" width="164.099609375" x="418.19921875" y="-344.6889880952381"/>
-          <y:Fill color="#008000" color2="#008000" transparent="false"/>
-          <y:BorderStyle color="#00FF00" type="line" width="2.0"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="17.96875" modelName="internal" modelPosition="c" textColor="#FFFF00" visible="true" width="78.783203125" x="42.658203125" y="11.984375">android.jar</y:NodeLabel>
+          <y:Fill color="#FFFF00" color2="#FFFF00" transparent="false"/>
+          <y:BorderStyle color="#000000" type="line" width="3.0"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="17.96875" modelName="internal" modelPosition="c" textColor="#000000" visible="true" width="78.783203125" x="42.658203125" y="11.984375">android.jar</y:NodeLabel>
           <y:Shape type="roundrectangle"/>
-          <y:DropShadow color="#000000" offsetX="2" offsetY="2"/>
+          <y:DropShadow color="#999999" offsetX="2" offsetY="2"/>
         </y:ShapeNode>
       </data>
     </node>
@@ -153,11 +153,11 @@ for javadoc</y:NodeLabel>
       <data key="d6">
         <y:ShapeNode>
           <y:Geometry height="41.9375" width="164.099609375" x="612.298828125" y="-344.6889880952381"/>
-          <y:Fill color="#008000" color2="#008000" transparent="false"/>
-          <y:BorderStyle color="#00FF00" type="line" width="2.0"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="17.96875" modelName="internal" modelPosition="c" textColor="#FFFF00" visible="true" width="152.974609375" x="5.5625" y="11.984375">Android Platform-SDK</y:NodeLabel>
+          <y:Fill color="#FFFF00" color2="#FFFF00" transparent="false"/>
+          <y:BorderStyle color="#000000" type="line" width="3.0"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="17.96875" modelName="internal" modelPosition="c" textColor="#000000" visible="true" width="152.974609375" x="5.5625" y="11.984375">Android Platform-SDK</y:NodeLabel>
           <y:Shape type="roundrectangle"/>
-          <y:DropShadow color="#000000" offsetX="2" offsetY="2"/>
+          <y:DropShadow color="#999999" offsetX="2" offsetY="2"/>
         </y:ShapeNode>
       </data>
     </node>
@@ -165,11 +165,11 @@ for javadoc</y:NodeLabel>
       <data key="d6">
         <y:ShapeNode>
           <y:Geometry height="41.9375" width="164.099609375" x="612.298828125" y="-110.89117063492064"/>
-          <y:Fill color="#008000" color2="#008000" transparent="false"/>
-          <y:BorderStyle color="#00FF00" type="line" width="2.0"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="17.96875" modelName="internal" modelPosition="c" textColor="#FFFF00" visible="true" width="78.947265625" x="42.576171875" y="11.984375">SDK-addon</y:NodeLabel>
+          <y:Fill color="#FFFF00" color2="#FFFF00" transparent="false"/>
+          <y:BorderStyle color="#000000" type="line" width="3.0"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="17.96875" modelName="internal" modelPosition="c" textColor="#000000" visible="true" width="78.947265625" x="42.576171875" y="11.984375">SDK-addon</y:NodeLabel>
           <y:Shape type="roundrectangle"/>
-          <y:DropShadow color="#000000" offsetX="2" offsetY="2"/>
+          <y:DropShadow color="#999999" offsetX="2" offsetY="2"/>
         </y:ShapeNode>
       </data>
     </node>
@@ -177,11 +177,11 @@ for javadoc</y:NodeLabel>
       <data key="d6">
         <y:ShapeNode>
           <y:Geometry height="41.9375" width="164.099609375" x="806.3984375" y="-218.79791666666668"/>
-          <y:Fill color="#008000" color2="#008000" transparent="false"/>
-          <y:BorderStyle color="#00FF00" type="line" width="2.0"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="17.96875" modelName="internal" modelPosition="c" textColor="#FFFF00" visible="true" width="87.056640625" x="38.521484375" y="11.984375">Custom SDK</y:NodeLabel>
+          <y:Fill color="#FFFF00" color2="#FFFF00" transparent="false"/>
+          <y:BorderStyle color="#000000" type="line" width="3.0"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="17.96875" modelName="internal" modelPosition="c" textColor="#000000" visible="true" width="87.056640625" x="38.521484375" y="11.984375">Custom SDK</y:NodeLabel>
           <y:Shape type="roundrectangle"/>
-          <y:DropShadow color="#000000" offsetX="2" offsetY="2"/>
+          <y:DropShadow color="#999999" offsetX="2" offsetY="2"/>
         </y:ShapeNode>
       </data>
     </node>

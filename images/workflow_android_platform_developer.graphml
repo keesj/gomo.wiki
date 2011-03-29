@@ -18,177 +18,182 @@
     <node id="n0">
       <data key="d6">
         <y:ShapeNode>
-          <y:Geometry height="41.9375" width="173.31640625" x="218.31679687500002" y="61.9375"/>
-          <y:Fill color="#008000" color2="#008000" transparent="false"/>
-          <y:BorderStyle color="#00FF00" type="line" width="2.0"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="31.9375" modelName="internal" modelPosition="c" textColor="#FFFF00" visible="true" width="94.509765625" x="39.4033203125" y="5.0">Define target
-hardware</y:NodeLabel>
+          <y:Geometry height="54.0" width="266.0" x="447.5" y="0.0"/>
+          <y:Fill color="#FFFF00" color2="#FFFF00" transparent="false"/>
+          <y:BorderStyle color="#FFCC00" type="line" width="3.0"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="44.0" modelName="internal" modelPosition="c" textColor="#000000" visible="true" width="109.0" x="78.5" y="5.0">&lt;html&gt;&lt;b&gt;Get the
+source&lt;/b&gt;&lt;br/&gt;&lt;pre&gt;repo init&lt;/pre&gt;&lt;/html&gt;</y:NodeLabel>
           <y:Shape type="roundrectangle"/>
-          <y:DropShadow color="#000000" offsetX="2" offsetY="2"/>
+          <y:DropShadow color="#C0C0C0" offsetX="4" offsetY="4"/>
         </y:ShapeNode>
       </data>
     </node>
     <node id="n1">
       <data key="d6">
         <y:ShapeNode>
-          <y:Geometry height="41.9375" width="173.31640625" x="174.98782862103172" y="319.6875"/>
-          <y:Fill color="#008000" color2="#008000" transparent="false"/>
-          <y:BorderStyle color="#00FF00" type="line" width="2.0"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="17.96875" modelName="internal" modelPosition="c" textColor="#FFFF00" visible="true" width="105.63671875" x="33.83984375" y="11.984375">Target running</y:NodeLabel>
-          <y:Shape type="diamond"/>
-          <y:DropShadow color="#000000" offsetX="2" offsetY="2"/>
+          <y:Geometry height="54.0" width="266.0" x="487.375" y="800.0"/>
+          <y:Fill color="#FFFF00" color2="#FFFF00" transparent="false"/>
+          <y:BorderStyle color="#FFCC00" type="line" width="3.0"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="17.96875" modelName="internal" modelPosition="c" textColor="#000000" visible="true" width="38.88671875" x="113.556640625" y="18.015625">Done</y:NodeLabel>
+          <y:Shape type="roundrectangle"/>
+          <y:DropShadow color="#C0C0C0" offsetX="4" offsetY="4"/>
         </y:ShapeNode>
       </data>
     </node>
     <node id="n2">
       <data key="d6">
         <y:ShapeNode>
-          <y:Geometry height="41.9375" width="173.31640625" x="218.31679687500002" y="0.0"/>
-          <y:Fill color="#008000" color2="#008000" transparent="false"/>
-          <y:BorderStyle color="#00FF00" type="line" width="2.0"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="31.9375" modelName="internal" modelPosition="c" textColor="#FFFF00" visible="true" width="54.3203125" x="59.498046875" y="5.0">Get the
-source</y:NodeLabel>
+          <y:Geometry height="54.0" width="266.0" x="447.5" y="84.0"/>
+          <y:Fill color="#FFFF00" color2="#FFFF00" transparent="false"/>
+          <y:BorderStyle color="#FFCC00" type="line" width="3.0"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="44.0" modelName="internal" modelPosition="c" textColor="#000000" visible="true" width="256.0" x="5.0" y="5.0">&lt;html&gt;Define target
+hardware&lt;br/&gt;&lt;pre&gt;. build/envsetup.sh ; lunch sdk-eng &lt;/pre&gt;&lt;/html&gt;</y:NodeLabel>
           <y:Shape type="roundrectangle"/>
-          <y:DropShadow color="#000000" offsetX="2" offsetY="2"/>
+          <y:DropShadow color="#C0C0C0" offsetX="4" offsetY="4"/>
         </y:ShapeNode>
       </data>
     </node>
     <node id="n3">
       <data key="d6">
         <y:ShapeNode>
-          <y:Geometry height="41.9375" width="173.31640625" x="218.31679687500002" y="123.875"/>
-          <y:Fill color="#008000" color2="#008000" transparent="false"/>
-          <y:BorderStyle color="#00FF00" type="line" width="2.0"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="31.9375" modelName="internal" modelPosition="c" textColor="#FFFF00" visible="true" width="163.31640625" x="5.0" y="5.0">Configure enviroments 
-to run 'in place'</y:NodeLabel>
-          <y:Shape type="roundrectangle"/>
-          <y:DropShadow color="#000000" offsetX="2" offsetY="2"/>
+          <y:Geometry height="54.0" width="266.0" x="342.875" y="390.0"/>
+          <y:Fill color="#FFFF00" color2="#FFFF00" transparent="false"/>
+          <y:BorderStyle color="#FFCC00" type="line" width="3.0"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="17.96875" modelName="internal" modelPosition="c" textColor="#000000" visible="true" width="105.63671875" x="80.181640625" y="18.015625">Target running</y:NodeLabel>
+          <y:Shape type="diamond"/>
+          <y:DropShadow color="#C0C0C0" offsetX="4" offsetY="4"/>
         </y:ShapeNode>
       </data>
     </node>
     <node id="n4">
       <data key="d6">
         <y:ShapeNode>
-          <y:Geometry height="41.9375" width="173.31640625" x="218.31679687500002" y="185.8125"/>
-          <y:Fill color="#008000" color2="#008000" transparent="false"/>
-          <y:BorderStyle color="#00FF00" type="line" width="2.0"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="17.96875" modelName="internal" modelPosition="c" textColor="#FFFF00" visible="true" width="106.3515625" x="33.482421875" y="11.984375">Modify sources</y:NodeLabel>
+          <y:Geometry height="54.0" width="266.0" x="447.5" y="158.0"/>
+          <y:Fill color="#FFFF00" color2="#FFFF00" transparent="false"/>
+          <y:BorderStyle color="#FFCC00" type="line" width="3.0"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="31.9375" modelName="internal" modelPosition="c" textColor="#000000" visible="true" width="163.31640625" x="51.341796875" y="11.03125">Configure enviroments 
+to run 'in place'</y:NodeLabel>
           <y:Shape type="roundrectangle"/>
-          <y:DropShadow color="#000000" offsetX="2" offsetY="2"/>
+          <y:DropShadow color="#C0C0C0" offsetX="4" offsetY="4"/>
         </y:ShapeNode>
       </data>
     </node>
     <node id="n5">
       <data key="d6">
         <y:ShapeNode>
-          <y:Geometry height="41.9375" width="173.31640625" x="174.98782862103172" y="257.75"/>
-          <y:Fill color="#008000" color2="#008000" transparent="false"/>
-          <y:BorderStyle color="#00FF00" type="line" width="2.0"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="17.96875" modelName="internal" modelPosition="c" textColor="#FFFF00" visible="true" width="118.33984375" x="27.48828125" y="11.984375">Build component</y:NodeLabel>
+          <y:Geometry height="54.0" width="266.0" x="447.5" y="232.0"/>
+          <y:Fill color="#FFFF00" color2="#FFFF00" transparent="false"/>
+          <y:BorderStyle color="#FFCC00" type="line" width="3.0"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="17.96875" modelName="internal" modelPosition="c" textColor="#000000" visible="true" width="106.3515625" x="79.82421875" y="18.015625">Modify sources</y:NodeLabel>
           <y:Shape type="roundrectangle"/>
-          <y:DropShadow color="#000000" offsetX="2" offsetY="2"/>
+          <y:DropShadow color="#C0C0C0" offsetX="4" offsetY="4"/>
         </y:ShapeNode>
       </data>
     </node>
     <node id="n6">
       <data key="d6">
         <y:ShapeNode>
-          <y:Geometry height="41.9375" width="173.31640625" x="218.31679687500002" y="391.625"/>
-          <y:Fill color="#008000" color2="#008000" transparent="false"/>
-          <y:BorderStyle color="#00FF00" type="line" width="2.0"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="17.96875" modelName="internal" modelPosition="c" textColor="#FFFF00" visible="true" width="121.369140625" x="25.9736328125" y="11.984375">synchronize code</y:NodeLabel>
+          <y:Geometry height="54.0" width="266.0" x="342.875" y="316.0"/>
+          <y:Fill color="#FFFF00" color2="#FFFF00" transparent="false"/>
+          <y:BorderStyle color="#FFCC00" type="line" width="3.0"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="44.0" modelName="internal" modelPosition="c" textColor="#000000" visible="true" width="122.0" x="72.0" y="5.0">&lt;html&gt;Build component&lt;br/&gt;&lt;pre&gt;mm&lt;/pre&gt;&lt;/html&gt;</y:NodeLabel>
           <y:Shape type="roundrectangle"/>
-          <y:DropShadow color="#000000" offsetX="2" offsetY="2"/>
+          <y:DropShadow color="#C0C0C0" offsetX="4" offsetY="4"/>
         </y:ShapeNode>
       </data>
     </node>
     <node id="n7">
       <data key="d6">
         <y:ShapeNode>
-          <y:Geometry height="41.9375" width="173.31640625" x="15.000130208333331" y="391.625"/>
-          <y:Fill color="#008000" color2="#008000" transparent="false"/>
-          <y:BorderStyle color="#00FF00" type="line" width="2.0"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="31.9375" modelName="internal" modelPosition="c" textColor="#FFFF00" visible="true" width="101.5" x="35.908203125" y="5.0">Create system
- image</y:NodeLabel>
+          <y:Geometry height="54.0" width="266.0" x="407.625" y="474.0"/>
+          <y:Fill color="#FFFF00" color2="#FFFF00" transparent="false"/>
+          <y:BorderStyle color="#FFCC00" type="line" width="3.0"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="44.0" modelName="internal" modelPosition="c" textColor="#000000" visible="true" width="128.0" x="69.0" y="5.0">&lt;html&gt;synchronize code&lt;br/&gt;&lt;pre&gt;make sync&lt;/pre&gt;&lt;/html&gt;</y:NodeLabel>
           <y:Shape type="roundrectangle"/>
-          <y:DropShadow color="#000000" offsetX="2" offsetY="2"/>
+          <y:DropShadow color="#C0C0C0" offsetX="4" offsetY="4"/>
         </y:ShapeNode>
       </data>
     </node>
     <node id="n8">
       <data key="d6">
         <y:ShapeNode>
-          <y:Geometry height="41.9375" width="173.31640625" x="15.000130208333331" y="453.5625"/>
-          <y:Fill color="#008000" color2="#008000" transparent="false"/>
-          <y:BorderStyle color="#00FF00" type="line" width="2.0"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="17.96875" modelName="internal" modelPosition="c" textColor="#FFFF00" visible="true" width="102.103515625" x="35.6064453125" y="11.984375">start emulator</y:NodeLabel>
+          <y:Geometry height="54.0" width="266.0" x="118.625" y="474.0"/>
+          <y:Fill color="#FFFF00" color2="#FFFF00" transparent="false"/>
+          <y:BorderStyle color="#FFCC00" type="line" width="3.0"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="44.0" modelName="internal" modelPosition="c" textColor="#000000" visible="true" width="154.0" x="56.0" y="5.0">&lt;html&gt;Create system
+ image&lt;br/&gt;&lt;pre&gt;make snod&lt;/pre&gt;&lt;/html&gt;</y:NodeLabel>
           <y:Shape type="roundrectangle"/>
-          <y:DropShadow color="#000000" offsetX="2" offsetY="2"/>
+          <y:DropShadow color="#C0C0C0" offsetX="4" offsetY="4"/>
         </y:ShapeNode>
       </data>
     </node>
     <node id="n9">
       <data key="d6">
         <y:ShapeNode>
-          <y:Geometry height="41.9375" width="173.31640625" x="174.98782862103172" y="525.5"/>
-          <y:Fill color="#008000" color2="#008000" transparent="false"/>
-          <y:BorderStyle color="#00FF00" type="line" width="2.0"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="17.96875" modelName="internal" modelPosition="c" textColor="#FFFF00" visible="true" width="123.3203125" x="24.998046875" y="11.984375">Test functionality</y:NodeLabel>
+          <y:Geometry height="54.0" width="266.0" x="118.625" y="548.0"/>
+          <y:Fill color="#FFFF00" color2="#FFFF00" transparent="false"/>
+          <y:BorderStyle color="#FFCC00" type="line" width="3.0"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="44.0" modelName="internal" modelPosition="c" textColor="#000000" visible="true" width="207.0" x="29.5" y="5.0">&lt;html&gt;start emulator&lt;br/&gt;&lt;pre&gt;emulator -partition-size=512 &lt;/pre&gt;&lt;/html&gt;</y:NodeLabel>
           <y:Shape type="roundrectangle"/>
-          <y:DropShadow color="#000000" offsetX="2" offsetY="2"/>
+          <y:DropShadow color="#C0C0C0" offsetX="4" offsetY="4"/>
         </y:ShapeNode>
       </data>
     </node>
     <node id="n10">
       <data key="d6">
         <y:ShapeNode>
-          <y:Geometry height="41.9375" width="173.31640625" x="276.6461619543651" y="597.4375"/>
-          <y:Fill color="#008000" color2="#008000" transparent="false"/>
-          <y:BorderStyle color="#00FF00" type="line" width="2.0"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="17.96875" modelName="internal" modelPosition="c" textColor="#FFFF00" visible="true" width="65.435546875" x="53.9404296875" y="11.984375">working?</y:NodeLabel>
-          <y:Shape type="diamond"/>
-          <y:DropShadow color="#000000" offsetX="2" offsetY="2"/>
+          <y:Geometry height="54.0" width="266.0" x="342.875" y="632.0"/>
+          <y:Fill color="#FFFF00" color2="#FFFF00" transparent="false"/>
+          <y:BorderStyle color="#FFCC00" type="line" width="3.0"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="17.96875" modelName="internal" modelPosition="c" textColor="#000000" visible="true" width="123.3203125" x="71.33984375" y="18.015625">Test functionality</y:NodeLabel>
+          <y:Shape type="roundrectangle"/>
+          <y:DropShadow color="#C0C0C0" offsetX="4" offsetY="4"/>
         </y:ShapeNode>
       </data>
     </node>
     <node id="n11">
       <data key="d6">
         <y:ShapeNode>
-          <y:Geometry height="41.9375" width="173.31640625" x="276.6461619543651" y="659.375"/>
-          <y:Fill color="#008000" color2="#008000" transparent="false"/>
-          <y:BorderStyle color="#00FF00" type="line" width="2.0"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="17.96875" modelName="internal" modelPosition="c" textColor="#FFFF00" visible="true" width="38.88671875" x="67.21484375" y="11.984375">Done</y:NodeLabel>
-          <y:Shape type="roundrectangle"/>
-          <y:DropShadow color="#000000" offsetX="2" offsetY="2"/>
+          <y:Geometry height="54.0" width="266.0" x="487.375" y="716.0"/>
+          <y:Fill color="#FFFF00" color2="#FFFF00" transparent="false"/>
+          <y:BorderStyle color="#FFCC00" type="line" width="3.0"/>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="17.96875" modelName="internal" modelPosition="c" textColor="#000000" visible="true" width="65.435546875" x="100.2822265625" y="18.015625">working?</y:NodeLabel>
+          <y:Shape type="diamond"/>
+          <y:DropShadow color="#C0C0C0" offsetX="4" offsetY="4"/>
         </y:ShapeNode>
       </data>
     </node>
-    <edge id="e0" source="n2" target="n0">
+    <edge id="e0" source="n2" target="n4">
       <data key="d10">
         <y:PolyLineEdge>
-          <y:Path sx="0.0" sy="20.96875" tx="0.0" ty="-20.96875"/>
+          <y:Path sx="0.0" sy="27.0" tx="0.0" ty="-27.0"/>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
           <y:Arrows source="none" target="standard"/>
           <y:BendStyle smoothed="false"/>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e1" source="n0" target="n3">
+    <edge id="e1" source="n3" target="n8">
       <data key="d10">
         <y:PolyLineEdge>
-          <y:Path sx="0.0" sy="20.96875" tx="0.0" ty="-20.96875"/>
+          <y:Path sx="-64.75" sy="13.46875" tx="0.0" ty="-27.0">
+            <y:Point x="411.125" y="459.0"/>
+            <y:Point x="251.625" y="459.0"/>
+          </y:Path>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
           <y:Arrows source="none" target="standard"/>
+          <y:EdgeLabel alignment="center" distance="2.0" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="17.96875" modelName="free" modelPosition="anywhere" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true" width="20.318359375" x="-90.42225547889609" y="0.5244210643685392">No</y:EdgeLabel>
           <y:BendStyle smoothed="false"/>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e2" source="n3" target="n4">
+    <edge id="e2" source="n3" target="n7">
       <data key="d10">
         <y:PolyLineEdge>
-          <y:Path sx="0.0" sy="20.96875" tx="0.0" ty="-20.96875"/>
+          <y:Path sx="64.75" sy="13.46875" tx="0.0" ty="-27.0"/>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
           <y:Arrows source="none" target="standard"/>
+          <y:EdgeLabel alignment="center" distance="2.0" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="17.96875" modelName="free" modelPosition="anywhere" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true" width="24.96484375" x="16.79850401334761" y="13.819421325066969">Yes</y:EdgeLabel>
           <y:BendStyle smoothed="false"/>
         </y:PolyLineEdge>
       </data>
@@ -196,64 +201,19 @@ to run 'in place'</y:NodeLabel>
     <edge id="e3" source="n4" target="n5">
       <data key="d10">
         <y:PolyLineEdge>
-          <y:Path sx="-43.3291015625" sy="20.96875" tx="0.0" ty="-20.96875"/>
+          <y:Path sx="0.0" sy="27.0" tx="0.0" ty="-27.0"/>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
           <y:Arrows source="none" target="standard"/>
           <y:BendStyle smoothed="false"/>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e4" source="n5" target="n1">
+    <edge id="e4" source="n5" target="n6">
       <data key="d10">
         <y:PolyLineEdge>
-          <y:Path sx="0.0" sy="20.96875" tx="0.0" ty="-20.96875"/>
-          <y:LineStyle color="#000000" type="line" width="1.0"/>
-          <y:Arrows source="none" target="standard"/>
-          <y:BendStyle smoothed="false"/>
-        </y:PolyLineEdge>
-      </data>
-    </edge>
-    <edge id="e5" source="n1" target="n7">
-      <data key="d10">
-        <y:PolyLineEdge>
-          <y:Path sx="-43.3291015625" sy="10.5" tx="0.0" ty="-20.96875">
-            <y:Point x="218.31693018353172" y="376.625"/>
-            <y:Point x="101.65833333333333" y="376.625"/>
-          </y:Path>
-          <y:LineStyle color="#000000" type="line" width="1.0"/>
-          <y:Arrows source="none" target="standard"/>
-          <y:EdgeLabel alignment="center" distance="2.0" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="17.96875" modelName="six_pos" modelPosition="tail" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true" width="20.318359375" x="-68.48847297789558" y="27.46875">No</y:EdgeLabel>
-          <y:BendStyle smoothed="false"/>
-        </y:PolyLineEdge>
-      </data>
-    </edge>
-    <edge id="e6" source="n1" target="n6">
-      <data key="d10">
-        <y:PolyLineEdge>
-          <y:Path sx="43.329148081622975" sy="10.500000000103455" tx="0.0" ty="-20.96875"/>
-          <y:LineStyle color="#000000" type="line" width="1.0"/>
-          <y:Arrows source="none" target="standard"/>
-          <y:EdgeLabel alignment="center" distance="2.0" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="17.96875" modelName="six_pos" modelPosition="tail" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true" width="24.96484375" x="1.999917368409399" y="16.484375">Yes</y:EdgeLabel>
-          <y:BendStyle smoothed="false"/>
-        </y:PolyLineEdge>
-      </data>
-    </edge>
-    <edge id="e7" source="n7" target="n8">
-      <data key="d10">
-        <y:PolyLineEdge>
-          <y:Path sx="0.0" sy="20.96875" tx="0.0" ty="-20.96875"/>
-          <y:LineStyle color="#000000" type="line" width="1.0"/>
-          <y:Arrows source="none" target="standard"/>
-          <y:BendStyle smoothed="false"/>
-        </y:PolyLineEdge>
-      </data>
-    </edge>
-    <edge id="e8" source="n8" target="n9">
-      <data key="d10">
-        <y:PolyLineEdge>
-          <y:Path sx="0.0" sy="20.96875" tx="-43.3291015625" ty="-20.96875">
-            <y:Point x="101.65833333333333" y="510.5"/>
-            <y:Point x="218.31693018353172" y="510.5"/>
+          <y:Path sx="-64.75" sy="27.0" tx="0.0" ty="-27.0">
+            <y:Point x="515.75" y="301.0"/>
+            <y:Point x="475.875" y="301.0"/>
           </y:Path>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
           <y:Arrows source="none" target="standard"/>
@@ -261,22 +221,42 @@ to run 'in place'</y:NodeLabel>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e9" source="n6" target="n9">
+    <edge id="e5" source="n6" target="n3">
       <data key="d10">
         <y:PolyLineEdge>
-          <y:Path sx="0.0" sy="20.96875" tx="43.3291015625" ty="-20.96875"/>
+          <y:Path sx="0.0" sy="27.0" tx="0.0" ty="-27.0"/>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
           <y:Arrows source="none" target="standard"/>
           <y:BendStyle smoothed="false"/>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e10" source="n9" target="n10">
+    <edge id="e6" source="n7" target="n10">
       <data key="d10">
         <y:PolyLineEdge>
-          <y:Path sx="0.0" sy="20.96875" tx="-43.3291015625" ty="-10.5">
-            <y:Point x="261.6460317460317" y="582.4375"/>
-            <y:Point x="319.9752635168651" y="582.4375"/>
+          <y:Path sx="0.0" sy="27.0" tx="64.75" ty="-27.0"/>
+          <y:LineStyle color="#000000" type="line" width="1.0"/>
+          <y:Arrows source="none" target="standard"/>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e7" source="n8" target="n9">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="27.0" tx="0.0" ty="-27.0"/>
+          <y:LineStyle color="#000000" type="line" width="1.0"/>
+          <y:Arrows source="none" target="standard"/>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e8" source="n9" target="n10">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="27.0" tx="-64.75" ty="-27.0">
+            <y:Point x="251.625" y="617.0"/>
+            <y:Point x="411.125" y="617.0"/>
           </y:Path>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
           <y:Arrows source="none" target="standard"/>
@@ -284,27 +264,50 @@ to run 'in place'</y:NodeLabel>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e11" source="n10" target="n4">
+    <edge id="e9" source="n10" target="n11">
       <data key="d10">
         <y:PolyLineEdge>
-          <y:Path sx="43.329105497157116" sy="-10.500000000000682" tx="43.3291015625" ty="20.96875">
-            <y:Point x="406.6333333333333" y="242.75"/>
-            <y:Point x="348.3041015625" y="242.75"/>
+          <y:Path sx="0.0" sy="27.0" tx="-64.75" ty="-13.53125">
+            <y:Point x="475.875" y="701.0"/>
+            <y:Point x="555.625" y="701.0"/>
           </y:Path>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
           <y:Arrows source="none" target="standard"/>
-          <y:EdgeLabel alignment="center" distance="2.0" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="17.96875" modelName="six_pos" modelPosition="tail" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true" width="22.421875" x="1.999917762832638" y="-201.359375">NO</y:EdgeLabel>
           <y:BendStyle smoothed="false"/>
         </y:PolyLineEdge>
       </data>
     </edge>
-    <edge id="e12" source="n10" target="n11">
+    <edge id="e10" source="n11" target="n5">
       <data key="d10">
         <y:PolyLineEdge>
-          <y:Path sx="0.0" sy="20.96875" tx="0.0" ty="-20.96875"/>
+          <y:Path sx="64.75" sy="-13.53125" tx="64.75" ty="27.0">
+            <y:Point x="685.125" y="301.0"/>
+            <y:Point x="645.25" y="301.0"/>
+          </y:Path>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
           <y:Arrows source="none" target="standard"/>
-          <y:EdgeLabel alignment="center" distance="2.0" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="17.96875" modelName="six_pos" modelPosition="tail" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true" width="26.529296875" x="2.000013272724459" y="1.015625">YES</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" distance="2.0" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="17.96875" modelName="free" modelPosition="anywhere" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true" width="22.421875" x="16.19173166988344" y="-226.70812279102768">NO</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e11" source="n11" target="n1">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="27.0" tx="0.0" ty="-27.0"/>
+          <y:LineStyle color="#000000" type="line" width="1.0"/>
+          <y:Arrows source="none" target="standard"/>
+          <y:EdgeLabel alignment="center" distance="2.0" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="17.96875" modelName="free" modelPosition="anywhere" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true" width="26.529296875" x="2.0" y="16.02083333333337">YES</y:EdgeLabel>
+          <y:BendStyle smoothed="false"/>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e12" source="n0" target="n2">
+      <data key="d10">
+        <y:PolyLineEdge>
+          <y:Path sx="0.0" sy="27.0" tx="0.0" ty="-27.0"/>
+          <y:LineStyle color="#000000" type="line" width="1.0"/>
+          <y:Arrows source="none" target="standard"/>
           <y:BendStyle smoothed="false"/>
         </y:PolyLineEdge>
       </data>
