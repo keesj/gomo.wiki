@@ -1,16 +1,20 @@
 h1. Android user and groups
 
-The Android system does not have the conventional /etc/passwd storage for users and groups. 
+The Android system does not have the conventional /etc/passwd storage for users and groups. It contains a fixed set of user and groups
+that is included in the system libraries. These user and groups are used to isolate processes and grant permissions. The Android system also creates a user per application when an application gets installed. 
 
-Just like conventional POSIX compliant system the libc provides and API to get user information. In Android the the
-libc implementation is bionic and calls like getpwuid (to get user name information ) and getgrent to get groups
+Just like conventional POSIX compliant system the libc provides and API to get user information. The Android
+libc implementation is called bionic and calls like getpwuid (to get user name information ) and getgrent to get groups
 information get their information from somewhere else.
 
 As you can read in  bionic/libc/docs/OVERVIEW.TXT user and groups are hard coded. Next to the hard coded id's every
 application that gets installed will get it's own id starting from 10000. It recognizes "app_1234" as the synthetic
 name of the application that was installed with uid 10000 + 1234, which is 11234
 
-system/core/include/private/android_filesystem_config.h
+system/core/include/private/android_filesystem_config.h contains the list of user user id's mapped to numbers and this code gets included
+when building bionic. A bit lower in the file you will find the DEFINE -> group name mapping. this is a one to one mapping so AID_VPN(id 1016) is the group called "vpn".
+
+
 ```
 /* This is the master Users and Groups config for the platform.
 ** DO NOT EVER RENUMBER.
@@ -64,7 +68,7 @@ the same shared user id in their manifest and the are signed using the same key.
 h1. Generate user ids
 
 The Android permissions do not stop at the process level. It is during package installation that the user id gets
-assigned.
+assigned. this information is stored somewhere.
 
 
 h1. Security
@@ -74,3 +78,65 @@ on the right they did get can be associated with one of the hard-coded groups.
 
 The second way security is enforced is at the IPC level. Android allows code to check if the remote end has certain
 permissions  see checkCallingOrSelfPermission() of the context class.
+
+Permissions are declared in frameworks/base/core/res/AndroidManifest.xml but can also be declared in other manifest
+files. Enforcement like starting processes with extra groups or capabilities is done in
+frameworks/base/data/etc/platform.xml but you can add your own xml files next to this. The platform.xml wil be read last so the security definitions there are leading.
+
+frameworks/base/services/java/com/android/server/PackageManagerService.java reads   etc/permissions/platform.xml and all other xml files in that directory at runtime.
+
+
+There are different Permission levels(read frameworks/base/core/res/res/values/attrs_manifest.xml)
+    Level 0 protection normal (A lower-risk permission that gives an application access to isolated application-level features)
+    Level 1 protection dangerous (A higher-risk permission that would give a requesting application access to private user data or control over the device that can negatively impact the user)
+    Level 2 protection signature (A permission that the system is to grant only if the requesting application is signed with the same certificate as the application that declared the permission.)
+    Level 3 protection signature or system (A permission that the system is to grant only to packages in the Android system image <em>or</em> that are signed with the same certificates. )
+
+There are different Permission groups but these are only used for the UI.
+
+
+h1. Signing using the system keys
+
+The normal way to sign a package using the platform key is to tel the Android build system about this in the Android.mk
+
+
+```
+LOCAL_CERTIFICATE := platform
+```
+
+If you are using eclipse and such you can use the following script to sing a package with the platformkey. As you will notice
+the platform key not generated during the build so in real product some other keys need to be generated read build/target/product/security/README
+
+```
+#!/bin/sh
+MY_SDK_HOME=~/platform/android/main/mydroid/
+PEM=${MY_SDK_HOME}/build/target/product/security/platform.x509.pem
+PK8=${MY_SDK_HOME}/build/target/product/security/platform.pk8
+
+if [ $# -ne 2 ]
+then
+    echo Usage $0 in.apk out.apk
+    exit 1
+fi
+java -jar ${MY_SDK_HOME}/out/host/linux-x86/framework/signapk.jar  \
+    ${PEM} ${PK8} $1 $2
+```
+
+You can not remove system apps -> what does an ap make is a system app?
+
+
+
+h1. User ID and permissions asignment
+
+
+/data/system/packages.list contains the list of installed packages.
+/data/system/packages.xml contains the list of permissions per package.
+
+These files are created by com.android.server.PackageManagerService.Settings.writeLP().
+The firstcontains 4 fields package name , the user id for the package , a flag (1 means debugable) and the data dir of the package.
+
+
+
+h1. Testing ownership
+
+There is a program called run-as /
