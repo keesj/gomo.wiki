@@ -73,26 +73,32 @@ assigned. this information is stored somewhere.
 
 h1. Security
 
-Security is enforced in different ways. On the lowest level processes are started with different user ids and depending
-on the right they did get can be associated with one of the hard-coded groups.
+h1. Enforcement
 
-The second way security is enforced is at the IPC level. Android allows code to check if the remote end has certain
-permissions  see checkCallingOrSelfPermission() of the context class.
+Security in Android is enforced in different ways. Android use the standard process issolation to split application it therefore perfoms fork/exec when starting application. At the Unix level application are also (by default) run as different Unix users. This isolates application and protects applications from readin's eachother's date. By requesting permissions in the AndroidManifest it is possible to get those granted by the PackageManager. Such permissions can result run applications being run under the same user id or run with additional groups. Some group will give the application access to devices nodes or other files but can also result is process cababilities being granted.
 
-Permissions are declared in frameworks/base/core/res/AndroidManifest.xml but can also be declared in other manifest
-files. Enforcement like starting processes with extra groups or capabilities is done in
-frameworks/base/data/etc/platform.xml but you can add your own xml files next to this. The platform.xml wil be read last so the security definitions there are leading.
+The second way security can be enforced is at the IPC level. Android allows code to check if package manager has granted certain permissions to a package see checkCallingOrSelfPermission() of the context class.
+
+h1. Permission definitions
+
+Permissions are declared in frameworks/base/core/res/AndroidManifest.xml but can also be declared in other manifest files. Defining rules like starting processes with extra groups or capabilities is done in frameworks/base/data/etc/platform.xml or /etc/permissions/*.xml on the target. The platform.xml will be read last so the security definitions there are leading.
 
 frameworks/base/services/java/com/android/server/PackageManagerService.java reads   etc/permissions/platform.xml and all other xml files in that directory at runtime.
 
+The folloing diagram shows the permission scheme.
+[[images/AndroidPermissionScheme.png|frame|alt=Permission scheme]]
+
+
+* A permission definition is declared in a manifest file (frameworks/base/core/res/AndroidManifest.xml) contains many of the platform permissions.
+* A permission defines it's own security level(more on that later).
+* A permission belongs to a package and it has it's certificate associated to it.
+* A permission belongs to a group of permissions (this is mostly used by the UI to tag permissions).
 
 There are different Permission levels(read frameworks/base/core/res/res/values/attrs_manifest.xml)
-    Level 0 protection normal (A lower-risk permission that gives an application access to isolated application-level features)
-    Level 1 protection dangerous (A higher-risk permission that would give a requesting application access to private user data or control over the device that can negatively impact the user)
-    Level 2 protection signature (A permission that the system is to grant only if the requesting application is signed with the same certificate as the application that declared the permission.)
-    Level 3 protection signature or system (A permission that the system is to grant only to packages in the Android system image <em>or</em> that are signed with the same certificates. )
-
-There are different Permission groups but these are only used for the UI.
+* Level 0 protection normal (A lower-risk permission that gives an application access to isolated application-level features)
+* Level 1 protection dangerous (A higher-risk permission that would give a requesting application access to private user data or control over the device that can negatively impact the user)
+* Level 2 protection signature (A permission that the system is to grant only if the requesting application is signed with the same certificate as the application that declared the permission.)
+* Level 3 protection signature or system (A permission that the system is to grant only to packages in the Android system image <em>or</em> that are signed with the same certificates. )
 
 
 h1. Signing using the system keys
@@ -121,6 +127,11 @@ fi
 java -jar ${MY_SDK_HOME}/out/host/linux-x86/framework/signapk.jar  \
     ${PEM} ${PK8} $1 $2
 ```
+
+Alternatively you can first import the platform key into your .android debug keystore and use the standard tools (e.g. ide or makefile so sign)
+https://github.com/getfatday/keytool-importkeypair/tree/ 
+
+keytool-importkeypair -k ~/.android/debug.keystore -p android -pk8 platform.pk8 -cert platform.x509.pem -alias platform
 
 You can not remove system apps -> what does an ap make is a system app?
 
