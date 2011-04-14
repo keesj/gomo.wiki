@@ -9,7 +9,7 @@ The naive approach is to run a full make of the whole platform and either create
 1) Source build/envsetup.sh
 2) Select target (lunch generic-eng) this also defines ANDROID_PRODUCT_OUT
 3) build using "make"
-4) start the emulator (emualtor)
+4) start the emulator (emulator)
 
 Now to continue development
 6) modify source code
