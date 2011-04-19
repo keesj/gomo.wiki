@@ -6,7 +6,6 @@ It can generate two kid of documentation. The first kind is the standard Java ja
 
 The special Android doclet version extends the standard doclet with a new set of options and a new templating language that make use of the clearsilver language-neutral HTML template system.
 
-
 h2. droiddoc.mk options
 
 . |. Variable |. Description |
@@ -30,7 +29,7 @@ Droiddoc defines two new useful targets
 mycomponent-docs
 mycomponent-docs.zip
 
-h3. Sample droiddoc
+h3. Sample makefile that is calling droiddoc
 
 
 <pre>

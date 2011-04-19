@@ -5,10 +5,7 @@ While Android is great for application development things can get a little rough
 All you really need to do is to get yourself a compatible set of root file system files be it a debian root file system or in this case a downloaded OpenEmbedded root file system. http://www.angstrom-distribution.org/builder/
 
 
-To be able to perform a chroot you need the chroot program (and this is not available by default in Android) and you normally can also not run it from the downloaded root file system as the chroot ot that system depends on a "read" libc implementation. The following lines of code assumes you untarred your file system in a directory called /oe and run the linker to execute the chroot.
-
-
-After running the following code on a gumstix you for example can execute the ts_calibrate utility.
+To be able to perform a chroot you need the chroot program (and this is not available by default in Android) and you normally can also not run it from the downloaded root file system as the chroot ot that system depends on a "real" libc implementation. The following lines of code assumes you untarred your file system in a directory called /oe and run the linker to execute the chroot.
 
 ```
 export BASE=/oe
@@ -29,3 +26,4 @@ export LD_LIBRARY_PATH=/lib:/usr/lib
 export TSLIB_TSDEVICE=/dev/input/event0 
 export TSLIB_FBDEVICE=/dev/graphics/fb0 
 ```
+The above script was used to run the ts_calibrate utility on an gumstix.

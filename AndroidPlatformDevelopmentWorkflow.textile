@@ -7,15 +7,15 @@ not all the code you will be modifying does not necessarily ends up in a APK pac
 The naive approach is to run a full make of the whole platform and either create a sdk you can use or a target image for the device you are using. The approach developers are using is to download a standard SDK stater package and configure the emulator using environment variable to use the assets created in the android "out" directory. After checking out the source you need to select the android target you are targeting an setup some path and variables
 
 1) Source build/envsetup.sh
-2) Select target (lunch generic-eng) this also defines ANDROID_PRODUCT_OUT
+2) Select target (e.g. lunch generic-eng) this also defines ANDROID_PRODUCT_OUT
 3) build using "make"
-4) start the emulator (emulator)
+4) start the emulator (emulator) possibly with the -partition-size 512 as argument to give it some more root file system storage. 
 
 Now to continue development
 6) modify source code
-7) compile the modules you are working on using the "mm" shell function define when doing build/envsetup.sh
+7) compile the modules you are working on using the "mm" shell function define when doing build/envsetup.sh (use help to get a list of other usefull targets)
 8) run adb sync to sync the out tree and the running targets (you also need to do a adb shell stop)(this should also work on a real device)
-9) run make snod if you want to put your changes in the system image
+9) run make snod if you want to put your changes in the system image. snod stands for "system image no depedencies".
 
 
 Here is a graphical view of the process.
