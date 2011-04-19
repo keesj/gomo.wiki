@@ -3,7 +3,7 @@ h1. Android gdb debugging
 Android provides great development tools and make great use of the available Java tools (eclipse debugging , junit tests ). It also provide stack-traces in it's log and tool to upload crashed to a central server. These tools will work for you most of the time but not always. To be able to debug SEGFAULTS and such it can be very handy to have a proper gdb setup in place. Android provide good support (but poor documentation on this).
 
 
-The setup
+h2. The setup
 
 ```
  target file system                               host file system
@@ -22,16 +22,16 @@ debugging syscall (ptrace)                              |
 
 
 h2. debugging processes that are started by init
-adb forward tcp:5039 tcp:5039
 
+
+adb forward tcp:5039 tcp:5039
 adb shell gdbserver :5039 \`pidof rild\` (Android 2.2) in Android 2.3 pidof was removed....
+
+
 gdbclient rild
 
 
-
-
-
-h2. Aample debugging the system_server(2.3)
+h2. Sample debugging the system_server(2.3)
 
 
 ```
@@ -104,3 +104,5 @@ __ioctl () at bionic/libc/arch-arm/syscalls/__ioctl.S:15
 Ending remote debugging.
 (gdb) quit
 ```
+
+
