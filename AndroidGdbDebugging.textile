@@ -44,6 +44,7 @@ Listening on port 5039
 Remote debugging from host 127.0.0.1
 gdb: Unable to get location for thread creation breakpoint: requested event is not supported
 ```
+Alternatively you can instruct the JVM to suspend a crashing process by calling "adb shell setprop debug.db.uid 32767"
 
 ```
 kejo@kejo-fakedistro:~/projects/android-gingerbread$ gdbclient 
@@ -106,3 +107,24 @@ Ending remote debugging.
 ```
 
 
+h2. Parsing the log backtraces using addr2line
+
+If you can not directly debug the progress you can to the following
+
+1) Using addr2line to get a backtrace
+
+If you get a backtrace in a log can convert the addresses back to source using addr2line
+
+```
+Apr 21 14:38:27 I/DEBUG   (  946):          #03  pc 0005946e  /system/lib/libdvm.so
+```
+
+```
+#!/bin/sh
+. build/envsetup.sh
+lunch mytarget-eng << change this
+cd $OUT
+arm-eabi-addr2line -fC -e symbols/system/lib/libdvm.so  0005946e
+dvmInvokeMethod
+/home/kejo/projects/android-gingerbread/dalvik/vm/interp/Stack.c:726
+```
