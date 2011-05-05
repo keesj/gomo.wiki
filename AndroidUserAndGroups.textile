@@ -144,9 +144,10 @@ h1. User ID and permissions asignment
 /data/system/packages.xml contains the list of permissions per package.
 
 These files are created by com.android.server.PackageManagerService.Settings.writeLP().
-The firstcontains 4 fields package name , the user id for the package , a flag (1 means debugable) and the data dir of the package.
+The firstcontains 4 fields package name , the user id for the package , a flag (1 means debugable) and the data dir of the packages.
 
-
+Given these files are written and read there is probably an attac possible by modifying the package files "offline"
+An other problem that exist is the usage of the dalvik cache dex optimized files are written to the cache directory this is also true for system jar files(unless the packages are already dexopt during the build).
 
 h1. Testing ownership
 
