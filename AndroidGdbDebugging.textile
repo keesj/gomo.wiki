@@ -1,13 +1,18 @@
 h1. Android gdb debugging
 
-Android provides great development tools and make great use of the available Java tools (eclipse debugging , junit tests ). It also provide stack-traces in it's log and tool to upload crashed to a central server. These tools will work for you most of the time but not always. To be able to debug SEGFAULTS and such it can be very handy to have a proper gdb setup in place. Android provide good support (but poor documentation on this).
+Android provides great development tools and make great use of the available Java tools 
+(eclipse debugging , junit tests ). It also provide stack-traces in it's log and tool to
+upload crashed to a central server. These tools will work for you most of the time but not
+always. To be able to debug SEGFAULTS and such it can be very handy to have a proper gdb 
+setup in place. Android provide good support (but poor documentation on this).
 
 
 h2. The setup
 
 ```
  target file system                               host file system
-    target process                    host files containing debugging symbols out/device/symbols out/device
+    target process                         host files containing debugging 
+       |                                symbols out/device/symbols out/device
        |                              (e.g. memory address to code line mapping)
 debugging syscall (ptrace)                              |
        |                                                |
@@ -106,6 +111,16 @@ Ending remote debugging.
 (gdb) quit
 ```
 
+h2. Attaching to processes that crash (Just in time debugging)
+
+You can set system settings in Android to it will suspend processes that crash so you
+can attach to them. adb shell setprop debug.db.uid 32767 will cause the crash catcher (debuggerd) to freeze the process
+
+valid values for uid if set (> 0) wait for the user action for the crashing process
+if the pid of the process is bigger then the  uid siblings are dumped
+
+http://www.kandroid.org/online-pdk/guide/debugging_native.html has more nice info/tips about 
+using set scheduler-locking on,handle SIGUSR1 noprint
 
 h2. Debugging other processses
 
@@ -132,3 +147,10 @@ arm-eabi-addr2line -fC -e symbols/system/lib/libdvm.so  0005946e
 dvmInvokeMethod
 /home/kejo/projects/android-gingerbread/dalvik/vm/interp/Stack.c:726
 ```
+
+h2. System properties you can use to debug
+
+setprop debug.db.uid 32767
+setprop dalvik.vm.checkjni true #enables jni checks (security)
+setprop dalvik.vm.jniopts forcecopy
+setprop libc.debug.malloc 10
