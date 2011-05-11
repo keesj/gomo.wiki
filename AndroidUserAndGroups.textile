@@ -85,7 +85,7 @@ Permissions are declared in frameworks/base/core/res/AndroidManifest.xml but can
 
 frameworks/base/services/java/com/android/server/PackageManagerService.java reads   etc/permissions/platform.xml and all other xml files in that directory at runtime.
 
-The folloing diagram shows the permission scheme.
+The following diagram shows the permission scheme.
 [[images/AndroidPermissionScheme.png|frame|alt=Permission scheme]]
 
 

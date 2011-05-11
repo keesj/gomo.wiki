@@ -1,13 +1,14 @@
 h1. Android gdb debugging
 
-Android provides great development tools and make great use of the available Java tools 
-(eclipse debugging , junit tests ). It also provide stack-traces in it's log and tool to
+Android provides great development tools and makes great use of the available Java tools 
+like eclipse debugging and junit test.. It also provide stack-traces in it's log and tool to
 upload crashed to a central server. These tools will work for you most of the time but not
 always. To be able to debug SEGFAULTS and such it can be very handy to have a proper gdb 
-setup in place. Android provide good support (but poor documentation on this).
+setup in place. Android provide good support and as usual poor documentation on how to do this.
 
 
 h2. The setup
+
 
 ```
  target file system                               host file system
@@ -25,17 +26,6 @@ debugging syscall (ptrace)                              |
       adbd multiplex----------------------------adbd multiplex
 ```
 
-
-h2. debugging processes that are started by init
-
-
-adb forward tcp:5039 tcp:5039
-adb shell gdbserver :5039 \`pidof rild\` (Android 2.2) in Android 2.3 pidof was removed....
-
-
-gdbclient rild
-
-
 h2. Sample debugging the system_server(2.3)
 
 
@@ -49,7 +39,7 @@ Listening on port 5039
 Remote debugging from host 127.0.0.1
 gdb: Unable to get location for thread creation breakpoint: requested event is not supported
 ```
-Alternatively you can instruct the JVM to suspend a crashing process by calling "adb shell setprop debug.db.uid 32767"
+
 
 ```
 kejo@kejo-fakedistro:~/projects/android-gingerbread$ gdbclient 
@@ -73,10 +63,6 @@ BFD: /home/kejo/projects/android-gingerbread/out/target/product/generic/symbols/
 Error while mapping shared library sections:
 gralloc.default.so: No such file or directory.
 Error while mapping shared library sections:
-libGLES_android.so: No such file or directory.
-Error while mapping shared library sections:
-sensors.goldfish.so: No such file or directory.
-Error while mapping shared library sections:
 gps.goldfish.so: No such file or directory.
 __ioctl () at bionic/libc/arch-arm/syscalls/__ioctl.S:15
 15      ldmfd   sp!, {r4, r7}
@@ -86,21 +72,7 @@ __ioctl () at bionic/libc/arch-arm/syscalls/__ioctl.S:15
 #2  0x80419fd6 in android::IPCThreadState::talkWithDriver (this=0x8d900, 
     doReceive=<value optimized out>)
     at frameworks/base/libs/binder/IPCThreadState.cpp:791
-#3  0x8041a990 in android::IPCThreadState::joinThreadPool (this=0x8d900, 
-    isMain=<value optimized out>)
-    at frameworks/base/libs/binder/IPCThreadState.cpp:446
-#4  0x82f0169c in system_init ()
-    at frameworks/base/cmds/system_server/library/system_init.cpp:112
-#5  0x82e0a46a in android_server_SystemServer_init1 (env=0xfffffe00, 
-    clazz=0xc0186201)
-    at frameworks/base/services/jni/com_android_server_SystemServer.cpp:28
-#6  0xaca11d38 in dvmPlatformInvoke () at dalvik/vm/arch/arm/CallEABI.S:243
-#7  0xaca42f0e in dvmCallJNIMethod_general (args=<value optimized out>, 
-    pResult=<value optimized out>, method=0x412883dc, self=0xce48)
-    at dalvik/vm/Jni.c:1729
-#8  0xaca3bace in dvmCheckCallJNIMethod_general (args=0xfffffe00, 
-    pResult=0xc0186201, method=0xbeeaf358, self=0xbeeaf34c)
-    at dalvik/vm/CheckJni.c:136
+...
 #9  0xaca16f98 in dalvik_mterp ()
     at dalvik/vm/mterp/out/InterpAsm-armv5te.S:10541
 #10 0xaca1c0a0 in dvmMterpStd (self=<value optimized out>, glue=0xbeeaf500)
@@ -111,7 +83,7 @@ Ending remote debugging.
 (gdb) quit
 ```
 
-h2. Attaching to processes that crash (Just in time debugging)
+h2. Attaching to processes that crashes (Just in time debugging)
 
 You can set system settings in Android to it will suspend processes that crash so you
 can attach to them. adb shell setprop debug.db.uid 32767 will cause the crash catcher (debuggerd) to freeze the process
@@ -125,11 +97,15 @@ using set scheduler-locking on,handle SIGUSR1 noprint
 h2. Debugging other processses
 
 If you wan to debug other processes it is best to just run gdbclient
-and set the file begin debugged using the file command 
+and set the file begin debugged using the file command or calling gdbclient with an argument
+
+adb forward tcp:5039 tcp:5039
+adb shell gdbserver :5039 \`pidof rild\` (Android 2.2) in Android 2.3 pidof was removed....
+gdbclient rild
 
 h2. Parsing the log backtraces using addr2line
 
-If you can not directly debug the progress you can to the following
+If you can not directly debug the progress you can do the following
 
 1) Using addr2line to get a backtrace
 
