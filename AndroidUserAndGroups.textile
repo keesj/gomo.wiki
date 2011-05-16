@@ -100,18 +100,36 @@ There are different Permission levels(read frameworks/base/core/res/res/values/a
 * Level 2 protection signature (A permission that the system is to grant only if the requesting application is signed with the same certificate as the application that declared the permission.)
 * Level 3 protection signature or system (A permission that the system is to grant only to packages in the Android system image <em>or</em> that are signed with the same certificates. )
 
+h1. User ID and permissions asignment
+
+
+/data/system/packages.list contains the list of installed packages.
+/data/system/packages.xml contains the list of permissions per package.
+
+These files are created by com.android.server.PackageManagerService.Settings.writeLP().
+The firstcontains 4 fields package name , the user id for the package , a flag (1 means debugable) and the data dir of the packages.
+
+Given these files are written and read there is probably an attac possible by modifying the package files "offline"
+An other problem that exist is the usage of the dalvik cache dex optimized files are written to the cache directory this is also true for system jar files(unless the packages are already dexopt during the build).
+
 
 h1. Signing using the system keys
 
-The normal way to sign a package using the platform key is to tel the Android build system about this in the Android.mk
+h2. The normal platform way
 
+The normal way to sign a package using the platform key is to tel the Android build system about this in the Android.mk
 
 ```
 LOCAL_CERTIFICATE := platform
 ```
 
 If you are using eclipse and such you can use the following script to sing a package with the platformkey. As you will notice
-the platform key not generated during the build so in real product some other keys need to be generated read build/target/product/security/README
+the platform key is not generated during the build so in real product some other keys need to be generated read build/target/product/security/README to get more information.
+
+
+h2. When not in the platform. The clean way
+
+When not building in platform-android it gets harder to sign using the platform key. You can use the following code to sign a package by hand( there are also well documented methods for doing this in ant scripts)
 
 ```
 #!/bin/sh
@@ -128,27 +146,44 @@ java -jar ${MY_SDK_HOME}/out/host/linux-x86/framework/signapk.jar  \
     ${PEM} ${PK8} $1 $2
 ```
 
-Alternatively you can first import the platform key into your .android debug keystore and use the standard tools (e.g. ide or makefile so sign)
-https://github.com/getfatday/keytool-importkeypair/tree/ 
+h2. When using an IDE
 
-keytool-importkeypair -k ~/.android/debug.keystore -p android -pk8 platform.pk8 -cert platform.x509.pem -alias platform
+When using an IDE it usually is possible to export a signed APK. But booth intelij and eclipse by default IDE when doing development and testing use a different key. That  the key used is generated in the .android/debug.keystore with an alias or androiddebugkey. The following method is "hackish" but allows us to develop in an IDE while gaining platfom level permissions.
 
-You can not remove system apps -> what does an ap make is a system app?
+First import the platform key into your .android debug keystore overriding the key with alias androidebugkey. This can be done by using the keytool-import-keypair. https://github.com/getfatday/keytool-importkeypair/tree/ 
 
-
-
-h1. User ID and permissions asignment
+keytool-importkeypair -k ~/.android/debug.keystore -p android -pk8 platform.pk8 -cert platform.x509.pem -alias androidebugkey
 
 
-/data/system/packages.list contains the list of installed packages.
-/data/system/packages.xml contains the list of permissions per package.
+```
+kejo@kejo-fakedistro:~/platform/android/main/mydroid/build/target/product/security$ keytool-importkeypair -k ~/.android/debug.keystore -p android -pk8 platform.pk8 -cert platform.x509.pem -alias androiddebugkey
+Importing "androiddebugkey" with SHA1 Fingerprint=27:19:6E:38:6B:87:5E:76:AD:F7:00:E7:EA:84:E4:C6:EE:E3:3D:FA
+Existing entry alias androiddebugkey exists, overwrite? [no]:  yes
+Entry for alias androiddebugkey successfully imported.
+Import command completed:  1 entries successfully imported, 0 entries failed or cancelled
+```
 
-These files are created by com.android.server.PackageManagerService.Settings.writeLP().
-The firstcontains 4 fields package name , the user id for the package , a flag (1 means debugable) and the data dir of the packages.
+Now verify that the package you create in the ide are signed using the platfom key
 
-Given these files are written and read there is probably an attac possible by modifying the package files "offline"
-An other problem that exist is the usage of the dalvik cache dex optimized files are written to the cache directory this is also true for system jar files(unless the packages are already dexopt during the build).
+Before:
 
-h1. Testing ownership
+```
+jarsigner -verify -certs -verbose out/production/PlatformHacking/PlatformHacking.apk
+sm       704 Tue May 10 17:22:08 CEST 2011 res/layout/main.xml
 
-There is a program called run-as /
+      X.509, CN=Android Debug, O=Android, C=US
+      [certificate is valid from 2/24/11 2:23 PM to 2/24/12 2:23 PM]
+```
+
+After:
+```
+jarsigner -verify  -certs -verbose out/production/PlatformHacking/PlatformHacking.apk
+
+sm       704 Tue May 10 17:42:12 CEST 2011 res/layout/main.xml
+
+      X.509, EMAILADDRESS=android@android.com, CN=Android, OU=Android, O=Android, L=Mountain View, ST=California, C=US
+      [certificate is valid from 4/16/08 12:40 AM to 9/2/35 12:40 AM]
+```
+
+
+
