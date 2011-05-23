@@ -60,7 +60,7 @@ when building bionic. A bit lower in the file you will find the DEFINE -> group 
 #define AID_APP          10000 /* first app user */
 ```
 
-h1. shared user id.
+h1. Shared user id.
 
 Android allows different packages to be installed under the same user id. This is allowed if these packages declare
 the same shared user id in their manifest and the are signed using the same key.

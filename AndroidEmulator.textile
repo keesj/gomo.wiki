@@ -21,20 +21,23 @@ usage: qemu [options] [disk_image]
 
 -usb            enable the USB driver (will be the default soon)
 -usbdevice name add the host or guest USB device 'name'
--name string    set the name of the guest
--uuid %08x-%04x-%04x-%04x-%012x
 
 Debug/Expert options:
 -serial dev     redirect the serial port to char device 'dev'
--parallel dev   redirect the parallel port to char device 'dev'
--monitor dev    redirect the monitor to char device 'dev'
--pidfile file   write PID to 'file'
--singlestep   always run in singlestep mode
--S              freeze CPU at startup (use 'c' to start execution)
 -gdb dev        wait for gdb connection on 'dev'
 -s              shorthand for -gdb tcp::1234
--d item1,...    output log to /tmp/qemu.log (use -d ? for a list of log items)
 ```
+
+-usbdevice can under linux be in the for of  host:bus.addr
+               Pass through the host device identified by bus.addr (Linux
+               only).
+
+h2. exercising the emulator monitor
+
+It currently is not possible to add a radmon usb devices when starting the emulator.
+(work in progress)
+  Adding a random usb device
+                       emulator -avd myavd -qemu  -usb -usbdevice host:2.5
 
 h2. Working with add-ons
 
