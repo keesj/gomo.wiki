@@ -31,7 +31,7 @@ source&lt;/b&gt;&lt;br/&gt;&lt;pre&gt;repo init&lt;/pre&gt;&lt;/html&gt;</y:Node
     <node id="n1">
       <data key="d6">
         <y:ShapeNode>
-          <y:Geometry height="54.0" width="266.0" x="487.375" y="800.0"/>
+          <y:Geometry height="54.0" width="266.0" x="487.375" y="843.0"/>
           <y:Fill color="#FFFF00" color2="#FFFF00" transparent="false"/>
           <y:BorderStyle color="#FFCC00" type="line" width="3.0"/>
           <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="17.96875" modelName="internal" modelPosition="c" textColor="#000000" visible="true" width="38.88671875" x="113.556640625" y="18.015625">Done</y:NodeLabel>
@@ -108,7 +108,7 @@ to run 'in place'</y:NodeLabel>
           <y:Geometry height="54.0" width="266.0" x="407.625" y="474.0"/>
           <y:Fill color="#FFFF00" color2="#FFFF00" transparent="false"/>
           <y:BorderStyle color="#FFCC00" type="line" width="3.0"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="44.0" modelName="internal" modelPosition="c" textColor="#000000" visible="true" width="128.0" x="69.0" y="5.0">&lt;html&gt;synchronize code&lt;br/&gt;&lt;pre&gt;make sync&lt;/pre&gt;&lt;/html&gt;</y:NodeLabel>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="44.0" modelName="internal" modelPosition="c" textColor="#000000" visible="true" width="128.0" x="69.0" y="5.0">&lt;html&gt;synchronize code&lt;br/&gt;&lt;pre&gt;adb sync&lt;/pre&gt;&lt;/html&gt;</y:NodeLabel>
           <y:Shape type="roundrectangle"/>
           <y:DropShadow color="#C0C0C0" offsetX="4" offsetY="4"/>
         </y:ShapeNode>
@@ -133,7 +133,7 @@ to run 'in place'</y:NodeLabel>
           <y:Geometry height="54.0" width="266.0" x="118.625" y="548.0"/>
           <y:Fill color="#FFFF00" color2="#FFFF00" transparent="false"/>
           <y:BorderStyle color="#FFCC00" type="line" width="3.0"/>
-          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="44.0" modelName="internal" modelPosition="c" textColor="#000000" visible="true" width="207.0" x="29.5" y="5.0">&lt;html&gt;start emulator&lt;br/&gt;&lt;pre&gt;emulator -partition-size=512 &lt;/pre&gt;&lt;/html&gt;</y:NodeLabel>
+          <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="59.0" modelName="internal" modelPosition="c" textColor="#000000" visible="true" width="200.0" x="33.0" y="-2.5">&lt;html&gt;start emulator&lt;br/&gt;&lt;pre&gt;emulator -partition-size=512&lt;br/&gt;adb remount&lt;/pre&gt;&lt;/html&gt;</y:NodeLabel>
           <y:Shape type="roundrectangle"/>
           <y:DropShadow color="#C0C0C0" offsetX="4" offsetY="4"/>
         </y:ShapeNode>
@@ -154,7 +154,7 @@ to run 'in place'</y:NodeLabel>
     <node id="n11">
       <data key="d6">
         <y:ShapeNode>
-          <y:Geometry height="54.0" width="266.0" x="487.375" y="716.0"/>
+          <y:Geometry height="54.0" width="266.0" x="487.375" y="753.0"/>
           <y:Fill color="#FFFF00" color2="#FFFF00" transparent="false"/>
           <y:BorderStyle color="#FFCC00" type="line" width="3.0"/>
           <y:NodeLabel alignment="center" autoSizePolicy="content" fontFamily="Dialog" fontSize="12" fontStyle="bold" hasBackgroundColor="false" hasLineColor="false" height="17.96875" modelName="internal" modelPosition="c" textColor="#000000" visible="true" width="65.435546875" x="100.2822265625" y="18.015625">working?</y:NodeLabel>
@@ -286,7 +286,7 @@ to run 'in place'</y:NodeLabel>
           </y:Path>
           <y:LineStyle color="#000000" type="line" width="1.0"/>
           <y:Arrows source="none" target="standard"/>
-          <y:EdgeLabel alignment="center" distance="2.0" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="17.96875" modelName="free" modelPosition="anywhere" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true" width="22.421875" x="16.19173166988344" y="-226.70812279102768">NO</y:EdgeLabel>
+          <y:EdgeLabel alignment="center" distance="2.0" fontFamily="Dialog" fontSize="12" fontStyle="plain" hasBackgroundColor="false" hasLineColor="false" height="17.96875" modelName="free" modelPosition="anywhere" preferredPlacement="anywhere" ratio="0.5" textColor="#000000" visible="true" width="22.421875" x="16.19173166988344" y="-226.73558861134018">NO</y:EdgeLabel>
           <y:BendStyle smoothed="false"/>
         </y:PolyLineEdge>
       </data>
