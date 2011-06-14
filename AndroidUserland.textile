@@ -18,12 +18,12 @@ h2. System processes
 
 {background:#ddd}. |. Path |. User |. Comments |
 |/init                      | root      | Next to the init this is also the place where device nodes are created by listening to uevents |
-|/system/bin/servicemanager | system	| Does something with service registration and binder (broker)?[this is a guess] |
+|/system/bin/servicemanager | system	| Core binder naming service (broker) |
 |/system/bin/vold           | root      | Volume manager that listens to kernel netlink events and mounts media|
 |/system/bin/netd           | root      | Communication daemon|
 |/system/bin/rild           | radio     | Does modem communication |
-|zygote	                    | root      | |
+|zygote	                    | root      | A process that is loaded at startup and that instantiate a JVM and preload libraries. This process is forked to start new processes|
 |/system/bin/mediaserver    | media     | |
 |/system/bin/keystore       | keystore  | |
-|/system/bin/system_server  | system    | Binder naming service |
+|/system/bin/system_server  | system    | Key server in android performing most critical task and providing most services. Combinatio of cpp and java code. The system server communicates with vold/rild etc |
 |/system/bin/installd       | root      | Native package management daemon|
