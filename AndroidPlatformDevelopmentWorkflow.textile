@@ -14,7 +14,7 @@ The naive approach is to run a full make of the whole platform and either create
 Now to continue development
 6) modify source code
 7) compile the modules you are working on using the "mm" shell function define when doing build/envsetup.sh (use help to get a list of other usefull targets)
-8) run adb sync to sync the out tree and the running targets (you also need to do a adb shell stop)(this should also work on a real device)
+8) run adb sync to sync the out tree and the running targets (you also need to do a adb shell stop ; adb shell start if you are modifying the framework)
 9) run make snod if you want to put your changes in the system image. snod stands for "system image no depedencies".
 
 

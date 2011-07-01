@@ -129,7 +129,10 @@ h2. System properties you can use to debug
 setprop debug.db.uid 32767
 setprop dalvik.vm.checkjni true #enables jni checks (security)
 setprop dalvik.vm.jniopts forcecopy
+
+#Enable malloc debugging
 setprop libc.debug.malloc 10
+
 
 h2. Tools you can use
 
