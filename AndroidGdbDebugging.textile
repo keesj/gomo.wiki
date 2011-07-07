@@ -100,7 +100,7 @@ If you wan to debug other processes it is best to just run gdbclient
 and set the file begin debugged using the file command or calling gdbclient with an argument
 
 adb forward tcp:5039 tcp:5039
-adb shell gdbserver :5039 \`pidof rild\` (Android 2.2) in Android 2.3 pidof was removed....
+adb shell gdbserver :5039 --attach \`pidof rild\` (Android 2.2) in Android 2.3 pidof was removed....
 gdbclient rild
 
 h2. Parsing the log backtraces using addr2line
