@@ -108,7 +108,10 @@ If you want more information on how to implement native binder services you are 
 h3. binder threading
 
 The basic programming model followed when developing a binder service is to spawn threads for incoming requests
-and perform outgoing request directly.{@TODO this part is really not clear to me..}
+and perform outgoing request directly.
+
+Specifically, each process has a pool of "binder threads" which sit there waiting for incoming IPCs from other process.
+ When an IPC is dispatched to your process, one of these threads comes out of the pool to process it.
 
 Backtrace on idling
 ```
