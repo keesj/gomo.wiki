@@ -59,8 +59,11 @@ the class tell something about them. I as in Interface , B as in Base class, Bn 
 proxy.
 
    I = Interface defines an object that will be accessible over binder
+
    B = Base implementation
+
    Bn = Base native (local object implementation)
+
    Bp = Base proxy
 
 The IInterface class defines an object that can represent itself as a binder object. in a pure native implementation
@@ -100,11 +103,11 @@ class BpInterface<INTERFACE> extends BpRefBase
  + remote() IBinder (declared in BpRefBase)
 
 If you want more information on how to implement native binder services you are encouraged to read the code of
-https://github.com/keesj/Android-HelloWorldService
+"Android-HelloWorldService":https://github.com/keesj/Android-HelloWorldService
 
 h3. binder threading
 
-The basic programming model followed when developing a binder service is to spawn threads for incomming requests
+The basic programming model followed when developing a binder service is to spawn threads for incoming requests
 and perform outgoing request directly.{@TODO this part is really not clear to me..}
 
 Backtrace on idling
@@ -135,7 +138,7 @@ frameworks/base/cmds/servicemanager/service_manager.c
 
 h2. The Java layer on top
 
-[[images/binder_java_bridge.png/|frame|alt=An Overview of the Java binder implementation]]
+[[images/binder_java_bridge.png|frame|alt=An Overview of the Java binder implementation]]
 
 
 h2. Android Service , Activities and Intent
