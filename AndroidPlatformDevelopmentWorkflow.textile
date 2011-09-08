@@ -1,10 +1,14 @@
 h1. Android Platform Development Workflow
 
-How to effectively develop when working on the Android platform. If you are using the standard Android SDK you have the luxury
-of being able to deploy and debug packages from eclipse. If you are modifying the platform development gets a litte more difficult. First of all 
-not all the code you will be modifying does not necessarily ends up in a APK package. Secondly some components that end up in a package still might be using non-official Android APIs.
+How to effectively develop when working on the Android platform. If you are using the standard Android SDK you have the
+luxury of being able to deploy and debug packages from eclipse. If you are modifying the platform development gets a
+litle more difficult. First of all not all the code you will be modifying does not necessarily ends up in a APK package.
+Secondly some components that end up in a package still might be using non-official Android APIs.
 
-The naive approach is to run a full make of the whole platform and either create a sdk you can use or a target image for the device you are using. The approach developers are using is to download a standard SDK stater package and configure the emulator using environment variable to use the assets created in the android "out" directory. After checking out the source you need to select the android target you are targeting an setup some path and variables
+The naive approach is to run a full make of the whole platform and either create a sdk you can use or a target image
+for the device you are using. The approach developers are using is to download a standard SDK stater package and
+configure the emulator using environment variable to use the assets created in the android "out" directory.
+After checking out the source you need to select the android target you are targeting an setup some path and variables
 
 1) Source build/envsetup.sh
 2) Select target (e.g. lunch generic-eng) this also defines ANDROID_PRODUCT_OUT
@@ -17,11 +21,15 @@ Now to continue development
 8) run adb sync to sync the out tree and the running targets (you also need to do a adb shell stop ; adb shell start if you are modifying the framework)
 9) run make snod if you want to put your changes in the system image. snod stands for "system image no depedencies".
 
-
 Here is a graphical view of the process.
 [[images/workflow_android_platform_developer.png|frame|alt=Workflow of Android Platform development]]
 
+If you want to use an editor like eclipse to edit the platform Java code you can try and follow
+"Using eclipse":http://source.android.com/source/using-eclipse.html from the Android site. This is a quite demanding setup
+in terms of memory as all the projects and source code of android will be loaded in eclipse.  An alternative setup that
+works well is create an official android project for your code and add a *compile time* dependency to the android framework.jar
+this can be found after building in out/target/common/obj/JAVA_LIBRARIES/framework_intermediates/classes.jar.
 
 Sources:
 The android platform group topic:How To Make Changes to Android Source (Now With More Questions) 
-ENEA Adroid blog post:Android Open Source Project workflow
+"ENEA Android blog":http://www.androidenea.com/ blog post:Android Open Source Project workflow
