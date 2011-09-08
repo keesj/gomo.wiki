@@ -121,7 +121,11 @@ Now imagine two packages with different permissions using the same user-id.
 As we know that the permissions are granted on user level we expect that booth packages will have the union of
 permissions, This is indeed the case  see https://groups.google.com/d/topic/android-platform/-wDFTpxgKU4/discussion
 
-h1. Signing using the system keys
+h1. Signing using the platform keys
+
+By default build/target/product/security will contain a set of pre-generated certificates that are used for signing
+ packages in the platform. Prior to releasing a device these keys must be replaced as having access to these keys gives
+ people access to the whole platform.
 
 h2. The normal platform way
 
@@ -132,10 +136,8 @@ LOCAL_CERTIFICATE := platform
 ```
 
 If you are using eclipse and such you can use the following script to sing a package with the platform key. As you will
-notice
-the platform key is not generated during the build so in real product some other keys need to be generated read
+notice the platform key is not generated during the build so in real product some other keys need to be generated read
 build/target/product/security/README to get more information.
-
 
 h2. When not in the platform. The clean way
 
