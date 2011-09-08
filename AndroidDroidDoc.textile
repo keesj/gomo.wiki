@@ -17,7 +17,7 @@ When set to true the LOCAL_JAVA_LIBRARIES AND LOCAL_STATIC_LIBRARIES are not tak
 |^. LOCAL_DROIDDOC_CUSTOM_TEMPLATE_DIR | Clearsilver allows you to extend a base template with some customisation that can be put is a different directory. For example when the standard sdk documentation uses a different header and navigation. You can do the same |
 |^. LOCAL_DROIDDOC_ASSET_DIR | |
 |^. LOCAL_DROIDDOC_CUSTOM_ASSET_DIR | |
-|^. LOCAL_DROIDDOC_OPTIONS | |
+|^. LOCAL_DROIDDOC_OPTIONS | Additional parameters to pass to the javadoc command line  like |
 |^. LOCAL_DROIDOC_USE_STANDARD_DOCLET | |
 |^. LOCAL_DROIDDOC_HTML_DIR | Directory used as html source for clearsliver during the documentation generation. This source directory can be empty but the value needs to be assigned in order for DroidDoc to generate the package.html file that is used in the default clearsilver template |
 |^. LOCAL_JAVA_LIBRARIES | |
@@ -28,6 +28,12 @@ Droiddoc defines two new useful targets
 
 mycomponent-docs
 mycomponent-docs.zip
+
+h2. Skipping some content
+
+If you are using the Android doclet you can make use of the @hide javadoc tag in your classes , methods or package.java
+to hide classes and implementation from the javadoc documentation.
+
 
 h3. Sample makefile that is calling droiddoc
 
