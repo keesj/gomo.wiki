@@ -4,14 +4,14 @@ A key part of Android is the Binder mechanism.
 
 h2. A bit of history/background
 
-The Android binder mechanism was originally based on the OpenBinder project. As you can read here
-http://www.angryredplanet.com/~hackbod/openbinder/ Dianne Hackborn open sourced a project called
+The Android binder mechanism was originally based on the OpenBinder project. As you can read 
+"here":http://www.angryredplanet.com/~hackbod/openbinder/ Dianne Hackborn open sourced a project called
 OpenBinder when he left PalmSource. If you read the OpenBinder documentation that can be found
-here http://www.angryredplanet.com/~hackbod/openbinder/docs/html/index.html you will find
+"here":http://www.angryredplanet.com/~hackbod/openbinder/docs/html/index.html you will find
 similarities with how binder works in Android. The current binder in Android is incompatible
-with the original binder implementation still key information can be found here
-http://www.angryredplanet.com/~hackbod/openbinder/docs/html/BinderIPCMechanism.html . The documentation
-on this page is an atempt at documenting how binder *really* works on Android
+with the original binder implementation still key information can be found at
+"Binder IPC mechanism":http://www.angryredplanet.com/~hackbod/openbinder/docs/html/BinderIPCMechanism.html . 
+The documentation on this page is an atempt at documenting how binder *really* works on Android
 
 h2. Warning
 
@@ -120,19 +120,28 @@ Backtrace on idling
 (gdb) bt
 #0  __ioctl () at bionic/libc/arch-arm/syscalls/__ioctl.S:15
 #1  0xafd26a6c in ioctl (fd=<value optimized out>, request=16) at bionic/libc/bionic/ioctl.c:41
-#2  0xa8215fa4 in android::IPCThreadState::talkWithDriver (this=0xa470, doReceive=true) at frameworks/base/libs/binder/IPCThreadState.cpp:791
-#3  0xa8216980 in android::IPCThreadState::joinThreadPool (this=0xa470, isMain=true) at frameworks/base/libs/binder/IPCThreadState.cpp:446
-#4  0x0000869e in main (argc=<value optimized out>, argv=<value optimized out>) at mycomp/Android-HelloWorldService/helloworld/main_helloworldservice.cpp:27
+#2  0xa8215fa4 in android::IPCThreadState::talkWithDriver (this=0xa470, doReceive=true) at 
+    frameworks/base/libs/binder/IPCThreadState.cpp:791
+#3  0xa8216980 in android::IPCThreadState::joinThreadPool (this=0xa470, isMain=true) at 
+    frameworks/base/libs/binder/IPCThreadState.cpp:446
+#4  0x0000869e in main (argc=<value optimized out>, argv=<value optimized out>) at 
+    mycomp/Android-HelloWorldService/helloworld/main_helloworldservice.cpp:27
 ```
 
 Backtrace on a incomming request
 ```
-#0  android::HelloWorldService::hellothere (this=0xa760, str=0xac20 "fun") at mycomp/Android-HelloWorldService/libhelloworldservice/src/helloworldservice.cpp:3
-#1  0x80003654 in android::HelloWorldService::onTransact (this=0xa760, code=<value optimized out>, data=<value optimized out>, reply=0xbe9e5ae8, flags=17) at m
-#2  0xa821359e in android::BBinder::transact (this=0xa764, code=1, data=..., reply=0xbe9e5ae8, flags=17) at frameworks/base/libs/binder/Binder.cpp:107
-#3  0xa82167bc in android::IPCThreadState::executeCommand (this=0xa470, cmd=<value optimized out>) at frameworks/base/libs/binder/IPCThreadState.cpp:1012
-#4  0xa821699e in android::IPCThreadState::joinThreadPool (this=0xa470, isMain=true) at frameworks/base/libs/binder/IPCThreadState.cpp:457
-#5  0x0000869e in main (argc=<value optimized out>, argv=<value optimized out>) at mycomp/Android-HelloWorldService/helloworld/main_helloworldservice.cpp:27
+#0  android::HelloWorldService::hellothere (this=0xa760, str=0xac20 "fun") at 
+    mycomp/Android-HelloWorldService/libhelloworldservice/src/helloworldservice.cpp:3
+#1  0x80003654 in android::HelloWorldService::onTransact (this=0xa760, code=<value optimized out>, 
+    data=<value optimized out>, reply=0xbe9e5ae8, flags=17) at m
+#2  0xa821359e in android::BBinder::transact (this=0xa764, code=1, data=..., reply=0xbe9e5ae8, flags=17) at 
+    frameworks/base/libs/binder/Binder.cpp:107
+#3  0xa82167bc in android::IPCThreadState::executeCommand (this=0xa470, cmd=<value optimized out>) 
+    at frameworks/base/libs/binder/IPCThreadState.cpp:1012
+#4  0xa821699e in android::IPCThreadState::joinThreadPool (this=0xa470, isMain=true) at 
+    frameworks/base/libs/binder/IPCThreadState.cpp:457
+#5  0x0000869e in main (argc=<value optimized out>, argv=<value optimized out>) at 
+    mycomp/Android-HelloWorldService/helloworld/main_helloworldservice.cpp:27
 ```
 
 h2. The service manager service.
@@ -180,8 +189,8 @@ and making sure that objects are not destroyed as long as other processes hold r
 
 ---
 
-Also read https://groups.google.com/forum/#!topic/android-framework/1U3Vhk3v2Gw
-about threading and https://groups.google.com/forum/#!msg/android-developers/4YY9KCKyKjM/rRwspnpgbtcJ
+Also read "Android services":https://groups.google.com/forum/#!topic/android-framework/1U3Vhk3v2Gw  in the android framework group and
+about "threading":https://groups.google.com/forum/#!msg/android-developers/4YY9KCKyKjM/rRwspnpgbtcJ in the android-developers group.
 
 - An IBinder object represents a unique handle, which will be
 maintained across IPCs.  That is, if you have an IBinder that you send
@@ -194,7 +203,7 @@ no way for a process to spoof them (and you can use
 IBinder.linkToDeath() to be informed when the process hosting a token
 as gone away).
 
--HOWEVER, IInterface objects are -not- currently a unique identity --
+ HOWEVER, IInterface objects are -not- currently a unique identity --
  basically IMyInterface.asInterface() will always return a new instance
  of the interface (proxy) every time you call it.  So when comparing
  objects, always be sure to call IInterface.asBinder() and compare the
