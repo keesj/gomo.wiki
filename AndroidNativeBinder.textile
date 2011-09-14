@@ -189,8 +189,11 @@ and making sure that objects are not destroyed as long as other processes hold r
 
 ---
 
-Also read "Android services":https://groups.google.com/forum/#!topic/android-framework/1U3Vhk3v2Gw  in the android framework group and
-about "threading":https://groups.google.com/forum/#!msg/android-developers/4YY9KCKyKjM/rRwspnpgbtcJ in the android-developers group.
+Also read 
+
+* "Android services":https://groups.google.com/forum/#!topic/android-framework/1U3Vhk3v2Gw  in the android framework group and
+* "threading":https://groups.google.com/forum/#!msg/android-developers/4YY9KCKyKjM/rRwspnpgbtcJ in the android-developers group.
+* "Hackborn about connecting to a binder c++ service":https://groups.google.com/d/msg/android-porting/yK17XZXkupI/Lbw_TD1Jnq4J
 
 - An IBinder object represents a unique handle, which will be
 maintained across IPCs.  That is, if you have an IBinder that you send
