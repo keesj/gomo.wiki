@@ -12,7 +12,6 @@ To know what branch/tag you want to checkout you can either look at the git log 
 git branch -r ; git tag or run git gui to get a better understanding of what is going on. If you want to checkout a specific version e.g. "2.3" and not the head of the branch you should checkout using a tag. Once you did a init of your repo using repo init you can afterwards do a repo sync to sunc all the projects.
 
 
-
 [[images/git_gui_branch_history.png|frame|alt=running git gui on the manifest git repo]]
 
 h2. Getting gingerbread
