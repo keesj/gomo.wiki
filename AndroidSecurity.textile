@@ -10,6 +10,10 @@ result in applications being run under the same user id as a ohter package or ru
 will give the application access to devices nodes or other files. Other Unix groups are mapped to Linux process
 capabilities being granted.
 
+
+More information can be found in "the security section on the Android website":http://developer.android.com/guide/topics/security/security.html and in "the manifest documentation":http://developer.android.com/guide/topics/manifest/permission-element.html#plevel
+
+
 h2. Enforcement at the binder level
 
 The second way security can be enforced is at the Binder level. As packages by default are run as separate user and
@@ -54,6 +58,7 @@ with the same certificate as the application that declared the permission.)
 * Level 3 protection signature or system (A permission that the system is to grant only to packages in the Android
 system image <em>or</em> that are signed with the same certificates. )
 
+
 **NOTE: "system" application are application that where originally installed on the device. It is possible to update
 system application during the life cycle of the application. they are then installed under /data/app and will keep
 
@@ -65,6 +70,8 @@ h1. User ID and permissions assignment
 These files are created by com.android.server.PackageManagerService.Settings.writeLP().
 The first contains 4 fields: the package name , the user id for the package , a flag (1 means debugable) and the data
 dir of the packages.
+
+The second file , packages.xml is more complex. it describes known permissions, packages and their signatures
 
 Given these files are written and read there is probably an attac possible by modifying the package files "offline"
 An other problem that exist is the usage of the dalvik cache dex optimized files are written to the cache directory
@@ -84,6 +91,7 @@ permissions. Note that in order to retain security, only two applications signed
 Now imagine two packages with different permissions using the same user-id.
 As we know that the permissions are granted on user level we expect that booth packages will have the union of
 permissions, This is indeed the case  see https://groups.google.com/d/topic/android-platform/-wDFTpxgKU4/discussion
+
 
 h1. Signing using the platform keys
 
