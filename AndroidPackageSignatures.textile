@@ -26,7 +26,7 @@ Archive:  com.rovio.angrybirds.apk
 
 
 
-META-INF/MANIFEST.MF contains the list of files present in the APK and their digest of their content. The default digest used is "SHA0":http://en.wikipedia.org/wiki/SHA-1
+META-INF/MANIFEST.MF contains the list of files present in the APK and their digest of their content. The default digest used is "SHA-1":http://en.wikipedia.org/wiki/SHA-1
 it's representation in the the manifest is the base64 encoded binary value ( unix tools like sha1sum or openssl sha1 display the hexadecimal encoded binary value)
 ```
 Manifest-Version: 1.0
@@ -57,11 +57,11 @@ The .RSA file also contains, encoded inside it, the certificate or certificate c
 the keystore which authenticates the public key corresponding to the private key used for signing. 
 
 you can print out the certificates using the following lines of code:
-openssl pkcs7 -inform DER -in CERT.RSA -noout -print_certs -text
-keytool -printcert -file CERT.RSA 
+@openssl pkcs7 -inform DER -in CERT.RSA -noout -print_certs -text@ 
 
+@keytool -printcert -file CERT.RSA@
 
-jarsigner -verify  -certs -verbose out/production/PlatformHacking/PlatformHacking.apk
+@jarsigner -verify  -certs -verbose out/production/PlatformHacking/PlatformHacking.apk@
 
 
 h1. APK verification
