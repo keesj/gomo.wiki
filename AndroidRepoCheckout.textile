@@ -11,6 +11,8 @@ h2. Getting an overview of the branches/tags
 To know what branch/tag you want to checkout you can either look at the git log of the  manifest git go into .repo/manifest and run 
 git branch -r ; git tag or run git gui to get a better understanding of what is going on. If you want to checkout a specific version e.g. "2.3" and not the head of the branch you should checkout using a tag. Once you did a init of your repo using repo init you can afterwards do a repo sync to sunc all the projects.
 
+The android project published a list of known tags/versions to use http://source.android.com/source/build-numbers.html
+
 
 [[images/git_gui_branch_history.png|frame|alt=running git gui on the manifest git repo]]
 
@@ -26,6 +28,16 @@ repo init -u https://android.googlesource.com/platform/manifest  -b gingerbread
 #  <default revision="gingerbread"
 #           remote="korg" />
 repo sync..
+```
+
+h2. Mirroring the repository
+
+https://groups.google.com/d/msg/android-building/T4XZJCZnqF8/NULYcw7GOGsJ
+```
+repo init -u https://android.googlesource.com/mirror/manifest --mirror
+Note that it's mirror/manifest instead of the usual platform/manifest.
+Once you have a manifest, you can repo init new clients from it, e.g.:
+repo init -u <mirror>/platform/manifest.git -b android-4.0.1_r1
 ```
 
 h2. Git setup
