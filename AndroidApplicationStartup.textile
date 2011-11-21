@@ -1,6 +1,6 @@
 h1. Android Application startup
 
-As usuall a few hints from Diane are most welcome...
+As usual a few hints from Diane are most welcome...
 
 http://osdir.com/ml/android-platform/2010-10/msg00199.html
 ```
@@ -28,15 +28,14 @@ At that point the ActivityManagerService (the class implementing the "activity" 
 actions for the activity to be started. It can either spawn a new process or request an existing process to add
 that activity to it's stack.
 
-[[images/android/HighLevelActivityCreation.png|frame|alt=High level overview of an activity creation]]
+[[thumb/images/android/HighLevelActivityCreation.png|frame|alt=High level overview of an activity creation]]
 
 
-**INCOMPLETE**
-[[images/android/LowLevelActivityCreation.png|frame|alt=Lower level overview of an activity creation]]
+[[thumb/images/android/LowLevelActivityCreation.png|frame|alt=Lower level overview of an activity creation]]
 
 Relevant classes:
 
-[[images/android/ActivityCreationComponentOverview.png|frame|alt=Overview of the classes involved in Acticty creation]]
+[[thumb/images/android/ActivityCreationComponentOverview.png|alt=Overview of the classes involved in Activity creation]]
 
 android.content.Context 
 android.app.ContextImpl
@@ -60,7 +59,7 @@ android.app.ActivityThread
     localProvider = cl.loadClass(info.name).newInstance();
     
 android.app.ApplicationThread -> the glue beteen the "activity manager" and application threads. My understanding 
-is that every process that is spawned will connect to the acitiv manager stack.
+is that every process that is spawned will connect to the Activity manager stack.
 
 
 
