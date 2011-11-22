@@ -4,10 +4,17 @@ As usual a few hints from Diane are most welcome...
 
 http://osdir.com/ml/android-platform/2010-10/msg00199.html
 ```
-Just follow the code from ContextImpl.startActivity() -> ActivityMangerService.startActivity; in ActivityManagerService there is a bunch of work to maintain the activity stack and keep the top activity in the stack resumed as described by the activity lifecycle documentation in the SDK.  This is done by performing calls on IApplicationThread, which is implemented by ActivityThread to receive commands from the activity manager and execute them.
-ActivityManagerNative is not really interesting.  It is just the marshalling side of the IPC interface with the activity manager.
+Just follow the code from ContextImpl.startActivity() -> ActivityMangerService.startActivity; 
+in ActivityManagerService there is a bunch of work to maintain the activity stack and keep 
+the top activity in the stack resumed as described by the activity lifecycle documentation in 
+the SDK.  This is done by performing calls on IApplicationThread, which is implemented by 
+ActivityThread to receive commands from the activity manager and execute them.  
+ActivityManagerNative is not really interesting.  It is just the marshalling side of the 
+IPC interface with the activity manager.
 
-I would strongly recommend when exploring the code to load it up in to Eclipse.  Being able to use Command-G (to find implementations of a symbol) and Shift-Command-G (to find references to a symbol) make it a lot easier to follow calls.
+I would strongly recommend when exploring the code to load it up in to Eclipse.  
+Being able to use Command-G (to find implementations of a symbol) and Shift-Command-G 
+(to find references to a symbol) make it a lot easier to follow calls.
 ```
 
 Android applications 
@@ -52,12 +59,15 @@ android.os.Process
 
 
 things to figure out: 
+
+```
 android.app.ActivityThread
   -> IContentProvider installProvider
     c = context.createPackageContext
     ClassLoader cl = c.getClassLoader()
     localProvider = cl.loadClass(info.name).newInstance();
     
+```
 android.app.ApplicationThread -> the glue beteen the "activity manager" and application threads. My understanding 
 is that every process that is spawned will connect to the Activity manager stack.
 
@@ -121,11 +131,13 @@ P0 zygote
    | Launches (fork)
   \|/
 P1 system server
-* ActivityManagerNative                
-  | (1)                               /|\
-  | Starts (socket to zygote)          | (IApplicationThread) 
+* ActivityManagerNative
+  | \-(1) Create process record----------(4)-> Find ActivityRecord 
+  |                                   /|\      \--> (5) mMainStack.realStartActivityLocked
+  | (2)                                |              \->(6) app.thread.scheduleLaunchActivity
+  | Starts (socket to zygote)          | (IApplicationThread.attachApplication) 
  \|/                                   |
-P1 ActivityThread---(2)----------------/
+P1 ActivityThread---(3)----------------/
 ```
 
 
@@ -144,19 +156,32 @@ select () at bionic/libc/arch-arm/syscalls/select.S:17
 (gdb) 
 (gdb) bt
 #0  select () at bionic/libc/arch-arm/syscalls/select.S:17
-#1  0xad35c7c4 in com_android_internal_os_ZygoteInit_selectReadable (env=0xabe0, clazz=<value optimized out>, fds=0x4050a398) at frameworks/base/core/jni/com_android_internal_os_ZygoteInit.cpp:297
+#1  0xad35c7c4 in com_android_internal_os_ZygoteInit_selectReadable 
+  (env=0xabe0, clazz=<value optimized out>, fds=0x4050a398) at 
+  frameworks/base/core/jni/com_android_internal_os_ZygoteInit.cpp:297
 #2  0xaca11e78 in dvmPlatformInvoke () at dalvik/vm/arch/arm/CallEABI.S:243
-#3  0xaca436da in dvmCallJNIMethod_general (args=0x431ecf48, pResult=0xbe816870, method=0x4325ee44, self=0xce48) at dalvik/vm/Jni.c:1729
-#4  0xaca3c1cc in dvmCheckCallJNIMethod_general (args=0x431ecf48, pResult=0x4422b983, method=0xad35c70d, self=0xbe816870) at dalvik/vm/CheckJni.c:136
+#3  0xaca436da in dvmCallJNIMethod_general (args=0x431ecf48, pResult=0xbe816870, 
+  method=0x4325ee44, self=0xce48) at dalvik/vm/Jni.c:1729
+#4  0xaca3c1cc in dvmCheckCallJNIMethod_general (args=0x431ecf48, 
+  pResult=0x4422b983, method=0xad35c70d, self=0xbe816870) at dalvik/vm/CheckJni.c:136
 #5  0xaca17078 in dalvik_mterp () at dalvik/vm/mterp/out/InterpAsm-armv7-a.S:10017
-#6  0xaca1c118 in dvmMterpStd (self=<value optimized out>, glue=0xbe816868) at dalvik/vm/mterp/Mterp.c:105
-#7  0xaca1b004 in dvmInterpret (self=0xce48, method=0x4325ec70, pResult=<value optimized out>) at dalvik/vm/interp/Interp.c:1345
-#8  0xaca59c16 in dvmCallMethodV (self=0xce48, method=0x4325ec70, obj=0x0, fromJni=true, pResult=0xbe816b20, args=...) at dalvik/vm/interp/Stack.c:529
-#9  0xaca4612e in CallStaticVoidMethodV (env=<value optimized out>, jclazz=<value optimized out>, methodID=0x4325ec70, args=...) at dalvik/vm/Jni.c:2943
-#10 0xaca38f20 in Check_CallStaticVoidMethodV (env=0xabe0, clazz=0x400397b0, methodID=0x4325ec70, args=...) at dalvik/vm/CheckJni.c:1937
-#11 0xad3307fc in _JNIEnv::CallStaticVoidMethod (this=0xaca823e4, clazz=<value optimized out>, methodID=0xaf90c2c2) at dalvik/libnativehelper/include/nativehelper/jni.h:793
-#12 0xad3316aa in android::AndroidRuntime::start (this=<value optimized out>, className=0x8dde "com.android.internal.os.ZygoteInit", startSystemServer=<value optimized out>) at frameworks/base/core/jni/AndroidRuntime.cpp:974
-#13 0x00008ccc in main (argc=<value optimized out>, argv=<value optimized out>) at frameworks/base/cmds/app_process/app_main.cpp:159
+#6  0xaca1c118 in dvmMterpStd (self=<value optimized out>, glue=0xbe816868) at 
+  dalvik/vm/mterp/Mterp.c:105
+#7  0xaca1b004 in dvmInterpret (self=0xce48, method=0x4325ec70, pResult=<value optimized 
+  out>) at dalvik/vm/interp/Interp.c:1345
+#8  0xaca59c16 in dvmCallMethodV (self=0xce48, method=0x4325ec70, obj=0x0, 
+  fromJni=true, pResult=0xbe816b20, args=...) at dalvik/vm/interp/Stack.c:529
+#9  0xaca4612e in CallStaticVoidMethodV (env=<value optimized out>, 
+   jclazz=<value optimized out>, methodID=0x4325ec70, args=...) at dalvik/vm/Jni.c:2943
+#10 0xaca38f20 in Check_CallStaticVoidMethodV (env=0xabe0, clazz=0x400397b0, 
+  methodID=0x4325ec70, args=...) at dalvik/vm/CheckJni.c:1937
+#11 0xad3307fc in _JNIEnv::CallStaticVoidMethod (this=0xaca823e4, clazz=<value optimized out>, 
+  methodID=0xaf90c2c2) at dalvik/libnativehelper/include/nativehelper/jni.h:793
+#12 0xad3316aa in android::AndroidRuntime::start (this=<value optimized out>, className=0x8dde 
+  "com.android.internal.os.ZygoteInit", startSystemServer=<value optimized out>) 
+  at frameworks/base/core/jni/AndroidRuntime.cpp:974
+#13 0x00008ccc in main (argc=<value optimized out>, argv=<value optimized out>) 
+  at frameworks/base/cmds/app_process/app_main.cpp:159
 
 ```
 
@@ -179,9 +204,7 @@ Break zygote on "fork" and start a new application:
 
 ```
 
-The java side of a process started by zygote side of thing can be viewed using ddms. We see that after forking an ActivityThread.main is call and this will most probably 
-connect back to the ActivityStack.
-
+The java side of a process started by zygote side of thing can be viewed using ddms. We see that after forking an ActivityThread.main is call and this will probably connect back to the ActivityStack using the "attach" method of the activty thread.( attachApplication on IActivityManager )
 ```
 <1> main@830002557320, prio=5, in group 'main', status: 'RUNNING'
 	  at android.os.MessageQueue.nativePollOnce(MessageQueue.java:-1)
