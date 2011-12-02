@@ -1,5 +1,9 @@
 h1. Android Security
 
+h2. Upfront
+
+Android now has more documentation about security see "The android tech info pages about security:"http://source.android.com/tech/security/index.html
+
 h2. Enforcement at the unix level
 
 Security in Android is enforced in different ways. Android use the standard process isolation to split application it
