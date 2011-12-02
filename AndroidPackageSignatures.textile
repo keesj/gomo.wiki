@@ -57,6 +57,7 @@ The .RSA file also contains, encoded inside it, the certificate or certificate c
 the keystore which authenticates the public key corresponding to the private key used for signing. 
 
 you can print out the certificates using the following lines of code:
+
 @openssl pkcs7 -inform DER -in CERT.RSA -noout -print_certs -text@ 
 
 @keytool -printcert -file CERT.RSA@
