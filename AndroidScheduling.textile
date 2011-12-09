@@ -1,6 +1,8 @@
 h1. Scheduling in Android
 
 
+Upfront read the post from Dianne Hackborn about "scheduling":https://plus.google.com/u/0/105051985738280261832/posts/XAZ4CeVP6DC 
+
 h2. Normal scheduling
 
 Android is based on Linux and uses the Linux kernel's scheduling mechanisms for determining scheduling policies. This is also true for Java code and threads.
@@ -29,7 +31,6 @@ applications are always set to foreground).
 h2. Binder and priorities
 
 The binder mechanism also propagates priotiries. That is the binder process called will run with the same priority as the caller.
-@TODO add link to the source code
 
 h2. JVM thread and process scheduling
 
