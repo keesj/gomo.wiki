@@ -3,7 +3,7 @@ h1. Android DroidDoc
 The Android build system contains a makefile called droiddoc.mk that can be used to generate documentation, java API
 stubs and API xml files.
 
-It can generate two kid of documentation. The first kind is the standard Java javadoc documentation as well known in the
+It can generate two kinds of documentation. The first kind is the standard Java javadoc documentation as well known in the
 Java world. The second kid create more custom documentation by using a special doclet and templating engine.
 
 The special Android doclet version extends the standard doclet with a new set of options and a new templating language
