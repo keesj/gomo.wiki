@@ -6,7 +6,7 @@ h2. A bit of history/background
 
 The Android binder mechanism was originally based on the OpenBinder project. As you can read 
 "here":http://www.angryredplanet.com/~hackbod/openbinder/ Dianne Hackborn open sourced a project called
-OpenBinder when he left PalmSource. If you read the OpenBinder documentation that can be found
+OpenBinder when she left PalmSource. If you read the OpenBinder documentation that can be found
 "here":http://www.angryredplanet.com/~hackbod/openbinder/docs/html/index.html you will find
 similarities with how binder works in Android. The current binder in Android is incompatible
 with the original binder implementation still key information can be found at
@@ -26,13 +26,47 @@ h2. The kernel view
 * It is possible to request a more permanent "handle" object by acquiring this from binder (ref counting).
 * The binder kernel module is able to translate local object pointers with handles and can keep track of those handles
 * There is no real client or server at this stage the process calling is waiting in a IOCLT for results and the process
-  being called will wake-up from the IOCTL it was calling and it can also happen that a process will call itself.
+  being called will wake-up from the IOCTL it was calling and it can also happen that a process will call itself. 
   (@TODO is this really true? how about threading are message queued?)
   (@TODO the kernel module does contain threading information like MAX THREAD) how does this work?
 
 Most programs do not directly use this operational mode but one of them talking at this level is the service manager.
 frameworks/base/cmds/servicemanager/binder.c and frameworks/base/cmds/servicemanager/service_manager.c  show the real
 guts of the binder framework (including requesting a reference to a binder object)
+The kernel drivers
+
+* The kernel module accepts module options allowing it to be more verbose
+the module parameter is called debug_mask and in an unsigned int. It's value can be determined
+by looking the binder source code: drivers/staging/android/binder.c
+
+```
+enum {
+        BINDER_DEBUG_USER_ERROR             = 1U << 0,
+        BINDER_DEBUG_FAILED_TRANSACTION     = 1U << 1,
+        BINDER_DEBUG_DEAD_TRANSACTION       = 1U << 2,
+        BINDER_DEBUG_OPEN_CLOSE             = 1U << 3,
+        BINDER_DEBUG_DEAD_BINDER            = 1U << 4,
+        BINDER_DEBUG_DEATH_NOTIFICATION     = 1U << 5,
+        BINDER_DEBUG_READ_WRITE             = 1U << 6,
+        BINDER_DEBUG_USER_REFS              = 1U << 7,
+        BINDER_DEBUG_THREADS                = 1U << 8,
+        BINDER_DEBUG_TRANSACTION            = 1U << 9,
+        BINDER_DEBUG_TRANSACTION_COMPLETE   = 1U << 10,
+        BINDER_DEBUG_FREE_BUFFER            = 1U << 11,
+        BINDER_DEBUG_INTERNAL_REFS          = 1U << 12,
+        BINDER_DEBUG_BUFFER_ALLOC           = 1U << 13,
+        BINDER_DEBUG_PRIORITY_CAP           = 1U << 14,
+        BINDER_DEBUG_BUFFER_ALLOC_ASYNC     = 1U << 15,
+};
+```
+
+contains proc debugging entries :
+  state
+  stats
+  transactions
+  transaction_log
+  failed_transaction_log
+
 
 h3. Sample "low level" scenario
 
