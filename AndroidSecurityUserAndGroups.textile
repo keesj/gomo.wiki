@@ -1,4 +1,4 @@
-h1. Security Android user and groups
+h1. Android Security user and groups
 
 The Android system does not have the conventional /etc/passwd storage for users and groups. It contains a fixed set of user and groups
 that is included in the system libraries. These user and groups are used to isolate processes and grant permissions. The Android system also creates a user per application when an application gets installed. 
