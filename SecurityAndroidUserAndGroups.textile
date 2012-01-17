@@ -1,11 +1,10 @@
-h1. Android user and groups
+h1. Security Android user and groups
 
 The Android system does not have the conventional /etc/passwd storage for users and groups. It contains a fixed set of user and groups
 that is included in the system libraries. These user and groups are used to isolate processes and grant permissions. The Android system also creates a user per application when an application gets installed. 
 
 Just like conventional POSIX compliant system the libc provides and API to get user information. The Android
-libc implementation is called bionic and calls like getpwuid (to get user name information ) and getgrent to get groups
-information get their information from somewhere else.
+libc implementation is called bionic and calls like getpwuid (to get user name information ) and getgrent to get groups information get their information from somewhere else.
 
 As you can read in  bionic/libc/docs/OVERVIEW.TXT user and groups are hard coded. Next to the hard coded id's every
 application that gets installed will get it's own id starting from 10000. It recognizes "app_1234" as the synthetic
@@ -59,6 +58,14 @@ when building bionic. A bit lower in the file you will find the DEFINE -> group 
 
 #define AID_APP          10000 /* first app user */
 ```
+
+The groups and capabilities are also hardcoded in the kernel
+```
+mydoirid/kernel/android-2.6.32/net/ipv4/af_inet.c
+return in_egroup_p(AID_INET) || capable(CAP_NET_RAW);
+```
+
+
 
 h1. Shared user id.
 
