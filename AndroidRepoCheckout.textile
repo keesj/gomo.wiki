@@ -30,7 +30,45 @@ repo init -u https://android.googlesource.com/platform/manifest  -b gingerbread
 repo sync..
 ```
 
-h2. Mirroring the repository
+h2. Mirroring the repositories
+
+If you are getting the sources of Android you must be in the busyness of changing 
+the code and you therefore probably want to have a local server running and hosting. 
+
+People from "cyanogenmod":http://www.cyanogenmod.com/ or "rowboat":http://code.google.com/p/rowboat/ 
+clone and host Android repositories to create an share their own modifications to Android.
+
+The Android source code consists of many git trees and branches. The repo tool uses a file called manifest.xml to obtain meta data about all these git repository and is itself hosted in a git tree having branches. 
+
+``` 
+-manifest.git--head---------manifest.xml (use default checkout branch HEAD)
+             \-gingerbread--manifest.xml (uses /less or different repositories)
+```
+
+In other words checking out the default head branch and performing a repo sync after that does not guaranty you will have all the repositories and branches log. Depending on what branch of the manifest you checkout the list of repositories and branches of those repositories will be different. Not only that but git behaviour is such that when cloning a repository remote branches are mapped to refs/remotes/origin/ (and cloning again from that will make also these disappear).
+
+To properly clone the whole repository we need to use a special manifest that contains references to all existing branched (https://android.googlesource.com/mirror/manifest)
+and checkout the git repositories in "bare" mode read git help clone and search for the mirror and bare options.
+
+```
+git help clone
+...
+--mirror
+ Set up a mirror of the source repository. This implies --bare. Compared to --bare, 
+ --mirror not only maps local branches of the source to local branches of the
+  target, it maps all refs (including remote-tracking branches, notes etc.) and 
+  sets up a refspec configuration such that all these refs are overwritten by a git 
+  remote update in the target repository.
+
+--bare
+  Make a bare GIT repository. That is, instead of creating <directory> and placing 
+  the administrative files in <directory>/.git, make the <directory> itself the
+  $GIT_DIR. This obviously implies the -n because there is nowhere to check out 
+  the working tree. Also the branch heads at the remote are copied directly to
+  corresponding local branch heads, without mapping them to refs/remotes/origin/.
+   When this option is used, neither remote-tracking branches nor the related
+  configuration variables are created. 
+```
 
 https://groups.google.com/d/msg/android-building/T4XZJCZnqF8/NULYcw7GOGsJ
 ```
@@ -39,6 +77,34 @@ Note that it's mirror/manifest instead of the usual platform/manifest.
 Once you have a manifest, you can repo init new clients from it, e.g.:
 repo init -u <mirror>/platform/manifest.git -b android-4.0.1_r1
 ```
+
+Once you have cloned a full repository it is possible to checkout different versions using the above explanation 
+or "simply" setup a git server.
+```
+  git daemon --base-path=ics --export-all --enable=receive-pack
+```
+This will work for simple development but is not good enough to host work for a company. The downloaded repository
+needs to be hosted on a "real" server (like github or http://gitorious.org/) .
+
+What can be done is the followin, install a gerrit server as this will give you 
+an easy setup and upload all the repositoy used by android.
+
+Create a file called "gitup"
+```
+kejo@kejo-fakedistro:~/bin$ cat gitup 
+#!/bin/sh
+ssh gerrit gerrit create-project --name android-main/$REPO_PATH --owner android-main
+git push gerrit:android-main/$REPO_PATH +refs/heads/* +refs/tags/*
+
+```
+and execute the following to create gerrit projects and upload the code to gerrit.
+repo forall -c ~/bin/gitup 
+
+
+
+Some more interesting pointers: 
+http://www.excentral.org/archives/2011/02/24/android-repo-mirroring
+Here the guy use an option called --reference=/path/to/home/android/mirror/ this is probably something you need to do to properly track upstream work.
 
 h2. Git setup
 
