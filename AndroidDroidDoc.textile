@@ -87,3 +87,31 @@ LOCAL_DROIDDOC_HTML_DIR:= docs/html
 include $(BUILD_DROIDDOC)
 </code>
 </pre>
+
+h1. Droiddoc doclet arguments
+
+```
+-templatedir <dir> point to the clearsilver tempate directory
+-hdf <sdk.current> <preview>  replace a clearsiler variable?
+-toroot <dir> use <dir> as root outdir
+-htmldir <dir> the locaction where static html is found
+-samplecode <in directory> <location> <description> 
+-title <title> the document title
+-werror set warnings are errors
+-proofread <file>
+-todo <file>
+-public set show level to public
+-protected set show level to protected
+-package set show level to package
+-private set show level to private
+-hidden set showLevel to hidden
+-stubs <dir> set the stubs directory to <dir>
+-stubspackages <package1>:<package2> 
+-sdkvalues <dir> set sdk value path???
+-apixml <file> generate an XML api in file file
+-nodocs do not generate documentation
+-since <tag> <version>
+-offlinemode set the documentation mode to offline.
+```
+
+
