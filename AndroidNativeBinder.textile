@@ -27,7 +27,7 @@ h2. The kernel view
 * The binder kernel module is able to translate local object pointers with handles and can keep track of those handles
 * There is no real client or server at this stage the process calling is waiting in a IOCLT for results and the process
   being called will wake-up from the IOCTL it was calling and it can also happen that a process will call itself. 
-  (@TODO is this really true? how about threading are message queued?)
+  (@TODO is this really true? How about threading are message queued?)
   (@TODO the kernel module does contain threading information like MAX THREAD) how does this work?
 
 Most programs do not directly use this operational mode but one of them talking at this level is the service manager.

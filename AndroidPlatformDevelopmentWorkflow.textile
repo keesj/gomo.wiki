@@ -32,4 +32,4 @@ this can be found after building in out/target/common/obj/JAVA_LIBRARIES/framewo
 
 Sources:
 The android platform group topic:How To Make Changes to Android Source (Now With More Questions) 
-"ENEA Android blog":http://www.androidenea.com/ blog post:Android Open Source Project workflow
+"ENEA Android blog":http://www.androidenea.com/ blog post:Android Open Source Project workflow.

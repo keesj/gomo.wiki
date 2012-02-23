@@ -91,10 +91,10 @@ include $(BUILD_DROIDDOC)
 h1. Droiddoc doclet arguments
 
 ```
--templatedir <dir> point to the clearsilver tempate directory
+-templatedir <dir> point to the clearsilver template directory
 -hdf <sdk.current> <preview>  replace a clearsiler variable?
 -toroot <dir> use <dir> as root outdir
--htmldir <dir> the locaction where static html is found
+-htmldir <dir> the location where static html is found
 -samplecode <in directory> <location> <description> 
 -title <title> the document title
 -werror set warnings are errors
@@ -108,7 +108,7 @@ h1. Droiddoc doclet arguments
 -stubs <dir> set the stubs directory to <dir>
 -stubspackages <package1>:<package2> 
 -sdkvalues <dir> set sdk value path???
--apixml <file> generate an XML api in file file
+-apixml <file> generate an XML API in file file
 -nodocs do not generate documentation
 -since <tag> <version>
 -offlinemode set the documentation mode to offline.

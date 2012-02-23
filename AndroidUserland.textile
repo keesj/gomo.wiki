@@ -50,7 +50,7 @@ system/bin
 |-- chmod -> toolbox
 |-- chown -> toolbox
 |-- cmp -> toolbox
-|-- dalvikvm
+|-- dalvikvm The Dalvik virtual machine. This virtual machine runs "dex" code
 |-- date -> toolbox
 |-- dbus-daemon
 |-- dd -> toolbox
@@ -202,11 +202,11 @@ system/xbin
 |-- add-property-tag (recovery) add-property-tag change properties in default.prop or build.prop Normally used to modify build properties to record incremental updates.
 |-- btool            (recovery) btool Backs up your data.?? 
 |-- check-lost+found (recovery) check-lost+found => puts a file on the file system , reboots and performs a file system check *stops 
-|-- cpueater         (extras/testing) cpueater Simple cpu eater busy loop. Runs as a daemon. prints the child PID to std so you can easily kill it later.
+|-- cpueater         (extras/testing) cpueater Simple cpu eater busy loop. Runs as a daemon. Prints the child PID to std so you can easily kill it later.
 |-- daemonize        (extras/testing) daemonize daemonize program and can start them with a delay
 |-- dbus-monitor     (external/dbus) dbus-monitor program to use to monitor dbus message (probably only used with the Bluetooth stack)
 |-- dbus-send        (external/dbus) dbus-send tool to send dbus messages from the command line
-|-- dexdump          The "dexdump" tool is intended to mimic "objdump".  but the output makes me thing of javap 
+|-- dexdump          The "dexdump" tool is intended to mimic "objdump".  But the output makes me thing of javap 
 |-- dhdutil
 |-- directiotest
 |-- latencytop

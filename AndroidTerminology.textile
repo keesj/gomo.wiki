@@ -10,7 +10,7 @@ We need terms for these components
 
 h2. Android SDK
 
-The word "Android SDK" is poluted as this term has been used to various combinations of the terms defined belllow.
+The word "Android SDK" is polluted as this term has been used to various combinations of the terms defined bellow.
 "SDK" or Software Development Kit is the complete set of tools 
 
 h2. SDK Starter Package

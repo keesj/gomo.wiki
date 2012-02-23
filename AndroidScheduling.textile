@@ -30,7 +30,7 @@ applications are always set to foreground).
 
 h2. Binder and priorities
 
-The binder mechanism also propagates priotiries. That is the binder process called will run with the same priority as the caller.
+The binder mechanism also propagates priorities. That is the binder process called will run with the same priority as the caller.
 
 h2. JVM thread and process scheduling
 

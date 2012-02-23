@@ -11,7 +11,7 @@ application that gets installed will get it's own id starting from 10000. It rec
 name of the application that was installed with uid 10000 + 1234, which is 11234
 
 system/core/include/private/android_filesystem_config.h contains the list of user user id's mapped to numbers and this code gets included
-when building bionic. A bit lower in the file you will find the DEFINE -> group name mapping. this is a one to one mapping so AID_VPN(id 1016) is the group called "vpn".
+when building bionic. A bit lower in the file you will find the DEFINE -> group name mapping. This is a one to one mapping so AID_VPN(id 1016) is the group called "vpn".
 
 
 ```
