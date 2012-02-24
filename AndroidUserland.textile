@@ -1,4 +1,4 @@
-h1. Android File system 
+h1. Android Userland
 
 h2. Emulator mount points
 
@@ -190,12 +190,14 @@ system/bin
 
 Starting android 4.0 engineering builds have quite a few more commands present in system/xbin most of them look like they are mostly debugging tools
 
-*  directiotest
-*  latencytop
-*  librank
-*  micro_bench
-*  netperf
-*  netserver
+```
+|-- directiotest
+|-- latencytop
+|-- librank
+|-- micro_bench
+|-- netperf
+|-- netserver
+```
 
 ```
 system/xbin
@@ -235,10 +237,12 @@ system/xbin
 
 h2. Android build system commands (host tools)
 
-* (releasetools) build/tools/releasetools/sign_target_files_apks
-* (releasetools) build/tools/releasetools/img_from_target_files
-* (releasetools) build/tools/releasetools/ota_from_target_files
-* (releasetools) build/tools/releasetools/check_target_files_signatures
+```
+|-- (releasetools) build/tools/releasetools/sign_target_files_apks
+|-- (releasetools) build/tools/releasetools/img_from_target_files
+|-- (releasetools) build/tools/releasetools/ota_from_target_files
+|-- (releasetools) build/tools/releasetools/check_target_files_signatures
+```
 
 
 h2. Android host tools
