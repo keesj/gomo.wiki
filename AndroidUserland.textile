@@ -22,9 +22,9 @@ h2. System processes
 |/system/bin/vold           | root      | Volume manager that listens to kernel netlink events and mounts media|
 |/system/bin/netd           | root      | Communication daemon|
 |/system/bin/rild           | radio     | Does modem communication |
-|zygote	                    | root      | A process that is loaded at startup and that instantiate a JVM and preload libraries. This process is forked to start new processes|
+|zygote	                    | root      | A process that is loaded at startup and that instantiate a JVM and preload libraries. This process is forked to start new processes. And is also forked  |
 |/system/bin/mediaserver    | media     | |
-|/system/bin/keystore       | keystore  | |
+|/system/bin/keystore       | keystore  | (frameworks/base/cmds/keystore) KeyStore is a secured storage for key-value pairs. |
 |/system/bin/system_server  | system    | Key server in android performing most critical task and providing most services. Combinatio of cpp and java code. The system server communicates with vold/rild etc |
 |/system/bin/installd       | root      | Native package management daemon|
 
@@ -34,11 +34,11 @@ h2. Android system commands
 
 ```
 system/bin
-|-- adb
-|-- am
-|-- applypatch
+|-- adb The Android Debug Bridge 
+|-- am Activity Manager client 
+|-- applypatch 
 |-- applypatch_static
-|-- app_process
+|-- app_process This is the main Android executable(zygote) forking itself to start other java processes
 |-- audioloop
 |-- BlobCache_test
 |-- bmgr
@@ -67,7 +67,7 @@ system/bin
 |-- flash_image
 |-- fsck_msdos
 |-- gdbjithelper
-|-- gdbserver
+|-- gdbserver The GNU debug server tool
 |-- getevent -> toolbox
 |-- getprop -> toolbox (get system properties)
 |-- gzip
@@ -94,23 +94,26 @@ system/bin
 |-- keystore
 |-- keystore_cli
 |-- kill -> toolbox
-|-- linker
-|-- ln -> toolbox
-|-- log -> toolbox
-|-- logcat (show logging outout)
-|-- logwrapper
+|-- linker The android elf linker
+|-- ln -> toolbox Create symbolic links
+|-- log -> toolbox Command line tool to send messaqe 
+|          to the log queue
+|-- logcat show logging outout
+|-- logwrapper Forks and executes programs, redirecting 
+|              stdout and stderr to the Android logging 
+|              system.
 |-- Looper_test
-|-- ls -> toolbox
-|-- lsmod -> toolbox
-|-- lsof -> toolbox
-|-- make_ext4fs
+|-- ls -> toolbox list files
+|-- lsmod -> toolbox list loaded kernel modules
+|-- lsof -> toolbox list open files
+|-- make_ext4fs 
 |-- mediaserver
-|-- mkdir -> toolbox
-|-- mksh
+|-- mkdir -> toolbox Make directory
+|-- mksh MirBSD Korn shell
 |-- monkey
-|-- mount -> toolbox
+|-- mount -> toolbox mount file system
 |-- mtpd
-|-- mv -> toolbox
+|-- mv -> toolbox move files
 |-- nandread -> toolbox
 |-- ndc
 |-- netcfg
@@ -180,7 +183,7 @@ system/bin
 |-- uptime -> toolbox
 |-- vdc
 |-- vmstat -> toolbox
-|-- vold
+|-- vold disk volume daemon
 |-- watchprops -> toolbox
 |-- wipe -> toolbox
 |-- wpa_cli
@@ -223,14 +226,14 @@ system/xbin
 |-- procrank
 |-- rawbu
 |-- sane_schedstat
-|-- scp
+|-- scp              Android cross plaform copy program
 |-- showmap
 |-- showslab
 |-- sqlite3
-|-- ssh
-|-- strace
-|-- su
-|-- tcpdump
+|-- ssh              SescureShell for remote access
+|-- strace           trace system calls
+|-- su		     SuperUser become an other user
+|-- tcpdump	     Dump raw traffic data that comes over an interface
 +-- timeinfo
 ```
 
