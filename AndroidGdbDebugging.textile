@@ -83,6 +83,15 @@ Ending remote debugging.
 (gdb) quit
 ```
 
+h2. Sample debugging the zygote startup
+
+To debug zygote it's the best to modify init.rc to start zygote directly using gdbclient
+
+```
+    service zygote /system/bin/gdbserver :5039 /system/bin/app_process -Xzygote /system/bin --zygote --start-system-server
+```
+
+
 h2. Attaching to processes that crashes (Just in time debugging)
 
 You can set system settings in Android to it will suspend processes that crash so you
