@@ -36,13 +36,16 @@ actions for the activity to be started. It can either spawn a new process or req
 that activity to it's stack.
 
 [[thumb/images/android/HighLevelActivityCreation.png|frame|alt=High level overview of an activity creation]]
+"High level overview of an activity creation(Large)":images/android/HighLevelActivityCreation.png
 
 
 [[thumb/images/android/LowLevelActivityCreation.png|frame|alt=Lower level overview of an activity creation]]
+"Lower level overview of an activity creation(Large)":images/android/LowLevelActivityCreation.png
 
 Relevant classes:
 
 [[thumb/images/android/ActivityCreationComponentOverview.png|alt=Overview of the classes involved in Activity creation]]
+"Overview of the classes involved in Activity creation(Large)":images/android/ActivityCreationComponentOverview.png
 
 android.content.Context 
 android.app.ContextImpl
