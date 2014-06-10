@@ -2,7 +2,7 @@ h1. Android Packaging Signatures
 
 h1. JAR/APK Signature internals 
 
-Android APK packages are signed in almost the same way Java jar files are signed. Booth APK and normal jar file are a collection
+Android APK packages are signed in almost the same way Java jar files are signed. Both APK and normal jar file are a collection
 of files contained in a zip archives. This zip file contains a special directory called META-INF. You can list the content
 of an apk or jar by unzipping it. 
 
@@ -26,8 +26,12 @@ Archive:  com.rovio.angrybirds.apk
 
 
 
-META-INF/MANIFEST.MF contains the list of files present in the APK and their digest of their content. The default digest used is "SHA-1":http://en.wikipedia.org/wiki/SHA-1
-it's representation in the the manifest is the base64 encoded binary value ( unix tools like sha1sum or openssl sha1 display the hexadecimal encoded binary value)
+META-INF/MANIFEST.MF contains the list of files present in the APK and their
+digest of their content. The default digest used is
+"SHA-1":http://en.wikipedia.org/wiki/SHA-1 it's representation in the the
+manifest is the base64 encoded binary value (unix tools like sha1sum or openssl
+sha1 display the hexadecimal encoded binary value)
+
 ```
 Manifest-Version: 1.0
 Created-By: 1.0 (Android SignApk)
@@ -39,7 +43,11 @@ Name: classes.dex
 SHA1-Digest: edkyVsHyY7d4Y7TFgGhazz6PypY=
 ```
 
-META-INF/CERT.SF (Signature file) In the manifest file, the SHA digest value for each source file is the digest (hash) of the binary data in the source file. In the .SF file, on the other hand, the digest value for a given source file is the hash of the three lines in the manifest file for the source file. The lines are "dos" terminated.
+META-INF/CERT.SF (Signature file) In the manifest file, the SHA digest value
+for each source file is the digest (hash) of the binary data in the source file.
+In the .SF file, on the other hand, the digest value for a given source file is
+the hash of the three lines in the manifest file for the source file. The lines
+are "dos" terminated.
 ```
 Signature-Version: 1.0
 Created-By: 1.0 (Android SignApk)
@@ -52,13 +60,14 @@ Name: classes.dex
 SHA1-Digest: t96vCMTEN4hD4eIPvfHAKEaQEAE=
 ```
 
-META-INF/CERT.RSA The .SF file is signed and the signature is placed in the .RSA file. 
-The .RSA file also contains, encoded inside it, the certificate or certificate chain from 
-the keystore which authenticates the public key corresponding to the private key used for signing. 
+META-INF/CERT.RSA The .SF file is signed and the signature is placed in
+the .RSA file. The .RSA file also contains, encoded inside it, the certificate
+or certificate chain from the keystore which authenticates the public key
+corresponding to the private key used for signing.
 
 You can print out the certificates using the following lines of code:
 
-@openssl pkcs7 -inform DER -in CERT.RSA -noout -print_certs -text@ 
+@openssl pkcs7 -inform DER -in CERT.RSA -noout -print_certs -text@
 
 @keytool -printcert -file CERT.RSA@
 
@@ -68,17 +77,22 @@ You can print out the certificates using the following lines of code:
 h1. APK verification
 
 I am assuming the following:
-* A package is signed 
-* During install the signer is checked to grant permissions, after that dex optimisation is performed
+* A package is signed
+* During install the signer is checked to grant permissions, after that dex
+  optimisation is performed
 * dexopt is performed
 
-* When starting code that run in a package android checks the package crc32 and timestamp agains the cache to determine if it is needed to dexopt again.If not needed android assumes the data is "valid" no
-APK verification is performed
+* When starting code that run in a package android checks the package crc32 and
+  timestamp agains the cache to determine if it is needed to dexopt again.
+  If not needed android assumes the data is "valid" no APK verification is
+  performed
 
 
 h1. Links
 
 * "Create Android update.zip with signature":http://www.xinotes.org/notes/note/996/
-* "http://www.xinotes.org/notes/note/1124ind convert Android CERT.RSA certificate information with OpenSSL":http://www.xinotes.org/notes/note/1124/
-* "jarsigner - JAR Signing and Verification Tool":http://download.oracle.com/javase/1.4.2/docs/tooldocs/windows/jarsigner.html
+* "http://www.xinotes.org/notes/note/1124ind convert Android CERT.RSA
+   certificate information with OpenSSL":http://www.xinotes.org/notes/note/1124/
+* "jarsigner - JAR Signing and Verification
+   Tool":http://download.oracle.com/javase/1.4.2/docs/tooldocs/windows/jarsigner.html
 * "Singing APK's":http://android-dls.com/wiki/index.php?title=Generating_Keys
