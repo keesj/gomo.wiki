@@ -48,6 +48,22 @@ for each source file is the digest (hash) of the binary data in the source file.
 In the .SF file, on the other hand, the digest value for a given source file is
 the hash of the three lines in the manifest file for the source file. The lines
 are "dos" terminated.
+
+e.g.
+
+```
+"
+Name: assets/data/audio/sfx/redbird_yell03.wav
+SHA1-Digest: 5bu0IsTrS29K1B/cZohBUYZx5tk=
+
+
+" | sha1sum | awk '{print $1}'
+```
+equals
+```
+ echo cA3IBIE3ymvliK9s6Xm9JUz3WGg= | base64 -d | hexdump -C
+```
+
 ```
 Signature-Version: 1.0
 Created-By: 1.0 (Android SignApk)
