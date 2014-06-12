@@ -6,13 +6,16 @@ Android now has more documentation about security see "The android tech info pag
 
 h2. Enforcement at the unix level
 
-Security in Android is enforced in different ways. Android use the standard process isolation to split application it
-therefore performs fork/exec when starting application. At the Unix level application are also (by default) run as
-different Unix users. This isolates application and protects applications from reading each-others data. By requesting
-permissions in the apk's AndroidManifest it is possible to get those granted by the PackageManager. Such permissions can
-result in applications being run under the same user id as a ohter package or run with additional unix groups. Some group
-will give the application access to devices nodes or other files. Other Unix groups are mapped to Linux process
-capabilities being granted.
+Security in Android is enforced in different ways. Android use the standard
+process isolation to split application it therefore performs fork/exec when
+starting application. At the Unix level application are also (by default) run
+as different Unix users. This isolates application and protects applications
+from reading each-others data. By requesting permissions in the apk's
+AndroidManifest it is possible to get those granted by the PackageManager. Such
+permissions can result in applications being run under the same user id as a
+ohter package or run with additional unix groups. Some group will give the
+application access to devices nodes or other files. Other Unix groups are
+mapped to Linux process capabilities being granted.
 
 
 More information can be found in "the security section on the Android website":http://developer.android.com/guide/topics/security/security.html and in "the manifest documentation":http://developer.android.com/guide/topics/manifest/permission-element.html#plevel
@@ -20,13 +23,17 @@ More information can be found in "the security section on the Android website":h
 
 h2. Enforcement at the binder level
 
-The second way security can be enforced is at the Binder level. As packages by default are run as separate user and
-process when they need to communicate the need to use some form of Inter process communication. In Android the preferred
-communication mechanism is binder. When processes communicate with each-other using binder Android will allow the
-service side code code to check if package manager was granted certain permissions by calling
-checkCallingOrSelfPermission() of the context class. The implementation of this is done in the (native) service
-manager class. This class uses the service called "permission" that is implemented by the ActivityManagerService.java
-in the checkComponentPermission(permission, pid, uid, reqUid) method and follow the following logic
+The second way security can be enforced is at the Binder level. As packages by
+default are run as separate user and process when they need to communicate the
+need to use some form of Inter process communication. In Android the preferred
+communication mechanism is binder. When processes communicate with each-other
+using binder Android will allow the service side code code to check if package
+manager was granted certain permissions by calling
+checkCallingOrSelfPermission() of the context class. The implementation of this
+is done in the (native) service manager class. This class uses the service
+called "permission" that is implemented by the ActivityManagerService.java in
+the checkComponentPermission(permission, pid, uid, reqUid) method and follow
+the following logic
 
 -The root and system user will always be granted all permissions
 -If the permissions == NULL the permission will be granted
@@ -34,10 +41,12 @@ in the checkComponentPermission(permission, pid, uid, reqUid) method and follow 
 
 h1. Permission definitions
 
-Permissions are declared in frameworks/base/core/res/AndroidManifest.xml but can also be declared in other manifest
-files. Defining rules like starting processes with extra groups or capabilities is done in
-frameworks/base/data/etc/platform.xml or /etc/permissions/*.xml on the target. The platform.xml will be read last so
-the security definitions there are leading.
+Permissions are declared in frameworks/base/core/res/AndroidManifest.xml but
+can also be declared in other manifest files. Defining rules like starting
+processes with extra groups or capabilities is done in
+frameworks/base/data/etc/platform.xml or /etc/permissions/*.xml on the target.
+The platform.xml will be read last so the security definitions there are
+leading.
 
 frameworks/base/services/java/com/android/server/PackageManagerService.java reads etc/permissions/platform.xml and
 all other xml files in that directory at runtime.
@@ -77,9 +86,11 @@ dir of the packages.
 
 The second file , packages.xml is more complex. it describes known permissions, packages and their signatures
 
-Given these files are written and read there is probably an attac possible by modifying the package files "offline"
-An other problem that exist is the usage of the dalvik cache dex optimized files are written to the cache directory
-this is also true for system jar files(unless the packages are already dexopt during the build).
+Given these files are written and read there is probably an attac possible by
+modifying the package files "offline" An other problem that exist is the usage
+of the dalvik cache dex optimized files are written to the cache directory this
+is also true for system jar files(unless the packages are already dexopt during
+the build).
 
 h1. Shared-User ID and permissions assignment
 
@@ -122,16 +133,37 @@ sign a package by hand( there are also well documented methods for doing this in
 
 ```
 #!/bin/sh
-MY_SDK_HOME=~/platform/android/main/mydroid/
+#MY_SDK_HOME=~/projects/android/
+MY_SDK_HOME=~/build/W20_FairPhone
+
+#
 PEM=${MY_SDK_HOME}/build/target/product/security/platform.x509.pem
 PK8=${MY_SDK_HOME}/build/target/product/security/platform.pk8
+OPT=""
+
+while getopts w opt
+do
+	case $opt in
+		w)
+			#needed when creating OTA packages
+			#this includes a copy  of the cerfiticate in 
+			#META-INF/com/android/otacert "for easy access"...
+			echo signing whole archieve
+			OPT="-w"
+			shift #remove arguments from the command line
+		;;
+		*)
+			echo invalid option $opt
+		;;
+	esac
+done
 
 if [ $# -ne 2 ]
 then
-    echo Usage $0 in.apk out.apk
+    echo Usage $0 [-w] in.apk out.apk
     exit 1
 fi
-java -jar ${MY_SDK_HOME}/out/host/linux-x86/framework/signapk.jar  \
+java -jar ${MY_SDK_HOME}/out/host/linux-x86/framework/signapk.jar $OPT  \
     ${PEM} ${PK8} $1 $2
 ```
 

@@ -89,6 +89,10 @@ You can print out the certificates using the following lines of code:
 
 @jarsigner -verify  -certs -verbose out/production/PlatformHacking/PlatformHacking.apk@
 
+Listing platform keys on the other hand happens using openssl
+
+openssl x509 -in platform.x509.pem -noout -text
+
 
 h1. APK verification
 
