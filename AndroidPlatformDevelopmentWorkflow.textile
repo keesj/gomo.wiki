@@ -33,3 +33,15 @@ this can be found after building in out/target/common/obj/JAVA_LIBRARIES/framewo
 Sources:
 The android platform group topic:How To Make Changes to Android Source (Now With More Questions) 
 "ENEA Android blog":http://www.androidenea.com/ blog post:Android Open Source Project workflow.
+
+
+Other ways to update:
+If you have the local sources/build present
+
+run make snod ; adb shell reboot bootloader ; fastboot flashall
+
+If you are working on a remote server
+run make updatepackage ; adb shell reboot bootloader ; fastboot update myfile-img.zip
+
+If you are only updating the system
+run make otapackage ; adb shell reboot recovery ; (select sideload from adb) and adb sideload mypackage-ota.zip
