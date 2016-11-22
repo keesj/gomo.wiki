@@ -1,9 +1,7 @@
-Android update mechanism
-========================
+h1. Android update mechanism
 
 
-Signatures
-----------
+h2. Signatures
 
 Signatures are stored in build/target/product/security and platform is used to sign packages and updates
 
@@ -67,7 +65,7 @@ List of keys::
 	build/target/product/security/verity_key
 	build/target/product/security/media.pk8
 
-How a zip gets signed
+h2. How a zip gets signed
 
 Android APK packages are signed in almost the same way Java jar files are signed. Both APK and normal jar file are a collection
 of files contained in a zip archives. This zip file contains a special directory called META-INF. You can list the content
@@ -79,15 +77,14 @@ https://github.com/keesj/gomo/wiki/AndroidPackageSignatures
 
 In the recovery keys are read from a special file system.
 
-Creating an OTA
----------------
+h2. Creating an OTA
 
 The OTA is based on an existing build using a script called
 
 ./build/tools/releasetools/ota_from_target_files
 
 
-The OTA contains
+h2. The OTA contents
 
 - c Code to perform the update itself contains a meta language (META-INF/com/google/android/update-binary)
 - The update script itself META-INF/com/google/android/updater-script
@@ -97,7 +94,7 @@ The OTA contains
 - the c code gets executed from a "ui" program to allow to show something on the screen
 
 
-Rebooting to perform OTA install
+h2. Rebooting to perform OTA install
 
 Debug recovery:
 
@@ -117,8 +114,7 @@ most usefull:
 
 
 
-Updating recovery:
-------------------
+h2. Updating recovery:
 
 Look at
 -bootable/recovery/applypatch
