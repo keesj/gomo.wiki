@@ -4,13 +4,7 @@ A key part of Android is the Binder mechanism.
 
 h2. A bit of history/background
 
-The Android binder mechanism was originally based on the OpenBinder project. As you can read 
-"here":http://www.angryredplanet.com/~hackbod/openbinder/ Dianne Hackborn open sourced a project called
-OpenBinder when she left PalmSource. If you read the OpenBinder documentation that can be found
-"here":http://www.angryredplanet.com/~hackbod/openbinder/docs/html/index.html you will find
-similarities with how binder works in Android. The current binder in Android is incompatible
-with the original binder implementation still key information can be found at
-"Binder IPC mechanism":http://www.angryredplanet.com/~hackbod/openbinder/docs/html/BinderIPCMechanism.html . 
+The Android binder mechanism was originally based on the OpenBinder project. As you can read "here":http://www.angryredplanet.com/~hackbod/openbinder/ Dianne Hackborn open sourced a project called OpenBinder when she left PalmSource. If you read the OpenBinder documentation that can be found "here":http://www.angryredplanet.com/~hackbod/openbinder/docs/html/index.html you will find similarities with how binder works in Android. The current binder in Android is incompatible with the original binder implementation still key information can be found at "Binder IPC mechanism":http://www.angryredplanet.com/~hackbod/openbinder/docs/html/BinderIPCMechanism.html . 
 The documentation on this page is an atempt at documenting how binder *really* works on Android
 
 h2. Warning
